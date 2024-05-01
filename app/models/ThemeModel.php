@@ -1,0 +1,37 @@
+<?php
+
+class ThemeModel extends Model
+{
+	public function __construct()
+	{
+		parent::__construct("themes");
+	}
+
+	public function getAll()
+	{
+		return $this->DB()->query("SELECT * FROM themes")->fetch_all(MYSQLI_ASSOC);
+	}
+
+	public function getByID($id)
+	{
+		return $this->DB()->query("SELECT * FROM themes WHERE id = " . $id)->fetch_assoc();
+	}
+
+	public function updateByID($id, $data)
+	{
+		$query = "UPDATE themes SET name = '" . $data['name'] . "', status = '" . $data['status'] . "' WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
+	public function deleteByID($id)
+	{
+		$query = "DELETE FROM themes WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
+	public function insertRecord($data)
+	{
+		$query = "INSERT INTO themes (name, status) VALUES ('" . $data['name'] . "', '" . $data['status'] . "')";
+		$this->DB()->query($query);
+	}
+}

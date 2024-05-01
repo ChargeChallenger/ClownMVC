@@ -1,0 +1,24 @@
+<?php
+
+class Model
+{
+
+	static $db = null;
+
+	private $_table;
+
+	public function __construct($table_name)
+	{
+		if (static::$db === null) {
+			$db = mysqli_connect(Database::DB_HOST, Database::DB_USER, Database::DB_PASSWORD, Database::DB_NAME);
+			static::$db = $db;
+		}
+
+		$this->_table = $table_name;
+	}
+
+	public function DB()
+	{
+		return static::$db;
+	}
+}
