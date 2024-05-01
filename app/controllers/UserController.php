@@ -1,0 +1,36 @@
+<?php
+
+require_once "app\models\UserModel.php";
+require_once "app\models\UserLevelModel.php";
+
+class UserController extends Controller
+{
+	function index()
+	{
+		$this->view->generate('home_view.php');
+	}
+
+	function login()
+	{
+		$this->view->generate('home_view.php');
+	}
+
+	function registration()
+	{
+		$this->view->generate('home_view.php');
+	}
+
+	function admin_index()
+	{
+		$users = new UserModel;
+		$userlevel = new UserLevelModel;
+		$data['users'] = $users->getAll();
+		$data['userlevel'] = $userlevel->getAll();
+		$this->view->generate("admin_user_view.php", $data);
+	}
+
+	function admin_login()
+	{
+		$this->view->generate("home_view.php");
+	}
+}
