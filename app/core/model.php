@@ -11,6 +11,7 @@ class Model
 	{
 		if (static::$db === null) {
 			$db = mysqli_connect(Database::DB_HOST, Database::DB_USER, Database::DB_PASSWORD, Database::DB_NAME);
+			mysqli_set_charset($db, "utf8mb4");
 			static::$db = $db;
 		}
 

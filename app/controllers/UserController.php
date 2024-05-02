@@ -1,7 +1,7 @@
 <?php
 
-require_once "app\models\UserModel.php";
-require_once "app\models\UserLevelModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/UserModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/UserLevelModel.php";
 
 class UserController extends Controller
 {

@@ -1,4 +1,4 @@
-<?php include 'app\views\templates\admin_header_template_view.php' ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/admin_header_template_view.php' ?>
 
 <div class="container">
 	<div class="col mt-3">
@@ -40,4 +40,4 @@
 
 </div>
 
-<?php include 'app\views\templates\admin_footer_template_view.php' ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/admin_footer_template_view.php' ?>

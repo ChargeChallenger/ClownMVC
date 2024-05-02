@@ -28,6 +28,8 @@ class Route
 			}
 		}
 
+		$controller_name = ucfirst($controller_name);
+
 		$controller_name = $controller_name . 'Controller';
 
 		$controller_file = $controller_name . '.php';

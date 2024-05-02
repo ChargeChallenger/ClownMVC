@@ -1,7 +1,7 @@
 <?php
 
-require_once 'app\models\ThemeModel.php';
-require_once 'app\models\CatalogModel.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/ThemeModel.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/CatalogModel.php';
 
 class ThemeController extends Controller
 {

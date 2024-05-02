@@ -8,20 +8,20 @@
 class Database
 {
 	//local
-	const DB_HOST = 'localhost';
-
-	const DB_NAME = "clownmvc_dev";
-
-	const DB_USER = "root";
-
-	const DB_PASSWORD = "root";
-
-	//devhosting
 	// const DB_HOST = 'localhost';
 
-	// const DB_NAME = "u2621959_clownmvc_dev";
+	// const DB_NAME = "clownmvc_dev";
 
-	// const DB_USER = "clown_mvc";
+	// const DB_USER = "root";
 
-	// const DB_PASSWORD = "needforDB";
+	// const DB_PASSWORD = "root";
+
+	//devhosting
+	const DB_HOST = 'localhost';
+
+	const DB_NAME = "u2621959_clownmvc_dev";
+
+	const DB_USER = "u2621959_clown_d";
+
+	const DB_PASSWORD = "needforDB";
 }
