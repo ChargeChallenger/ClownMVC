@@ -86,3 +86,8 @@ hr {
 
 	-webkit-text-stroke: 1px black;
 }
+
+.right-align {
+	margin-left: auto; 
+margin-right: 0;
+}
