@@ -21,4 +21,9 @@ class UserModel extends Model
 	{
 		return $this->DB()->query("SELECT * FROM user WHERE email = '" . $email . "'")->fetch_assoc();
 	}
+
+	public function create($data)
+	{
+		return 0;
+	}
 }

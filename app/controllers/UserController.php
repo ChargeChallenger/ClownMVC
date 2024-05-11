@@ -42,7 +42,8 @@ class UserController extends Controller
 
 	function registration()
 	{
-		if (!empty($_POST['registration'])) {
+		if (!empty($_POST['registration']) and !(Auth::check())) {
+			$user = new UserModel;
 		} else {
 			$this->view->generate('user_registration_view.php');
 		}
