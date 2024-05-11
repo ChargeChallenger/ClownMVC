@@ -7,7 +7,7 @@ class ThemeController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('catalog_view.php');
+		$this->view->generate('theme_view.php');
 	}
 
 	function admin_index()

@@ -12,12 +12,12 @@ class UserController extends Controller
 
 	function login()
 	{
-		$this->view->generate('home_view.php');
+		$this->view->generate('user_login_view.php');
 	}
 
 	function registration()
 	{
-		$this->view->generate('home_view.php');
+		$this->view->generate('user_registration_view.php');
 	}
 
 	function admin_index()

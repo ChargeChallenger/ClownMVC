@@ -5,33 +5,33 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Аренда карнавальных костюмов</title>
-	<link rel="stylesheet" href="css\bootstrap.css">
-	<link rel="stylesheet" href="css\main.css" />
+	<link rel="stylesheet" href="\css\bootstrap.css">
+	<link rel="stylesheet" href="\css\main.css" />
 </head>
 
 <body>
 	<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
 		<div class="container">
-			<a class="navbar-brand" href="#">ClownMVC</a>
+			<a class="navbar-brand" href="/home">ClownMVC</a>
 			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="navbarSupportedContent">
 				<ul class="navbar-nav me-auto mb-2 mb-lg-0">
 					<li class="nav-item">
-						<a class="nav-link" aria-current="page" href="#">Каталог</a>
+						<a class="nav-link" href="/catalog">Каталог</a>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link" href="#">Тематики</a>
+						<a class="nav-link" href="/theme">Тематики</a>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link" href="#">О сайте</a>
+						<a class="nav-link" href="/about">О сайте</a>
 					</li>
 				</ul>
 				<form class="d-flex">
 					<input class="form-control me-2" type="search" placeholder="Поиск по костюмам" aria-label="Search">
 					<button class="btn btn-outline-success" type="submit">Поиск</button>
-					<a href="#" class="mx-2 btn btn-outline-secondary">Профиль</a>
+					<a href="/user/login" class="mx-2 btn btn-outline-secondary">Профиль</a>
 					<a href="#" class="btn btn-outline-secondary" class="btn btn-outline-success">Корзина</a>
 				</form>
 			</div>
