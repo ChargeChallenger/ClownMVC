@@ -7,7 +7,8 @@ class UserController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('home_view.php');
+		//$this->view->generate('home_view.php');
+		Route::redirect('user/login');
 	}
 
 	function login()
