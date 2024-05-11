@@ -12,8 +12,13 @@ class UserModel extends Model
 		return $this->DB()->query("SELECT * FROM user")->fetch_all(MYSQLI_ASSOC);
 	}
 
-	public function checkAccessLevel($requiredLevel)
+	public function getByID($id)
 	{
-		//need to make session
+		return $this->DB()->query("SELECT * FROM user WHERE id = " . $id)->fetch_assoc();
+	}
+
+	public function getByEMail($email)
+	{
+		return $this->DB()->query("SELECT * FROM user WHERE email = '" . $email . "'")->fetch_assoc();
 	}
 }

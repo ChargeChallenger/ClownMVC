@@ -1,7 +1,7 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/header_template_view.php' ?>
 <div class="headpadding">
 	<div class="row justify-content-center">
-		<div class="col-md-6 col-sm-10">
+		<div class="col-md-4 col-sm-8">
 			<div class="card py-3 px-4">
 				<form>
 					<h1>Регистрация</h1>
