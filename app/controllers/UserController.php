@@ -96,15 +96,18 @@ class UserController extends Controller
 
 	function admin_index()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		$users = new UserModel;
 		$userlevel = new UserLevelModel;
 		$data['users'] = $users->getAll();
 		$data['userlevel'] = $userlevel->getAll();
 		$this->view->generate("admin_user_view.php", $data);
-	}
-
-	function admin_login()
-	{
-		$this->view->generate("home_view.php");
 	}
 }
