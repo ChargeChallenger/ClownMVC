@@ -22,8 +22,15 @@ class UserModel extends Model
 		return $this->DB()->query("SELECT * FROM user WHERE email = '" . $email . "'")->fetch_assoc();
 	}
 
-	public function create($data)
+	public function getByPhone($phone)
 	{
-		return 0;
+		return $this->DB()->query("SELECT * FROM user WHERE number = '" . $phone . "'")->fetch_assoc();
+	}
+
+	public function insertRecord($data)
+	{
+		$query = "INSERT INTO user (name, surname, email, number, userlevel, password) VALUES ('" . $data['name'] . "', '" . $data['surname'] . "', '" . $data['email'] . "', '" . $data['number'] . "', '" . $data['userlevel'] . "', '" . $data['password'] . "')";
+		$this->DB()->query($query);
+		return $this->DB()->insert_id;
 	}
 }

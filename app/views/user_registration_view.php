@@ -6,22 +6,47 @@
 				<form action="/user/registration" method="post">
 					<input type="hidden" name="registration" value="true">
 					<h1>Регистрация</h1>
+					<? if (isset($_SESSION['emptyname'])) { ?>
+						<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Имя не задано</div>
+					<?
+						unset($_SESSION['emptyname']);
+					} ?>
 					<div class="mb-3">
 						<label for="exampleInputEmail1" class="form-label">Имя</label>
 						<input type="text" class="form-control" name="name">
 					</div>
+					<? if (isset($_SESSION['emptysurname'])) { ?>
+						<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Фамилия не задана</div>
+					<?
+						unset($_SESSION['emptysurname']);
+					} ?>
 					<div class="mb-3">
 						<label for="exampleInputEmail1" class="form-label">Фамилия</label>
 						<input type="text" class="form-control" name="surname">
 					</div>
+					<? if (isset($_SESSION['phoneistaken'])) { ?>
+						<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Номер телефона занят другим пользователем</div>
+					<?
+						unset($_SESSION['phoneistaken']);
+					} ?>
 					<div class="mb-3">
 						<label for="exampleInputEmail1" class="form-label">Номер телефона</label>
 						<input type="phone" class="form-control" name="phone">
 					</div>
+					<? if (isset($_SESSION['emailistaken'])) { ?>
+						<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Электронная почта занята другим пользователем</div>
+					<?
+						unset($_SESSION['emailistaken']);
+					} ?>
 					<div class="mb-3">
 						<label for="exampleInputEmail1" class="form-label">Электронная почта</label>
 						<input type="email" class="form-control" name="email">
 					</div>
+					<? if (isset($_SESSION['differentpasswords'])) { ?>
+						<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Пароли не совпадают</div>
+					<?
+						unset($_SESSION['differentpasswords']);
+					} ?>
 					<div class="mb-3">
 						<label for="exampleInputPassword1" class="form-label">Пароль</label>
 						<input type="password" class="form-control" name="password">

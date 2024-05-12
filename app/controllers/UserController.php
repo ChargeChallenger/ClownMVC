@@ -8,7 +8,6 @@ class UserController extends Controller
 {
 	function index()
 	{
-		//$this->view->generate('home_view.php');
 		if (Auth::check()) {
 			$this->view->generate('user_view.php');
 		} else {
@@ -43,7 +42,47 @@ class UserController extends Controller
 	function registration()
 	{
 		if (!empty($_POST['registration']) and !(Auth::check())) {
+			if (empty(strip_tags($_POST['name']))) {
+				$_SESSION['emptyname'] = true;
+				Route::redirect('user/registration');
+			}
+
+			if (empty(strip_tags($_POST['surname']))) {
+				$_SESSION['emptysurname'] = true;
+				Route::redirect('user/registration');
+			}
+
 			$user = new UserModel;
+			$data = $user->getByEMail(strip_tags($_POST['email']));
+			if (!is_null($data)) {
+				$_SESSION['emailistaken'] = true;
+				Route::redirect('user/registration');
+			}
+
+			$data = $user->getByPhone(strip_tags($_POST['phone']));
+			if (!is_null($data)) {
+				$_SESSION['phoneistaken'] = true;
+				Route::redirect('user/registration');
+			}
+
+			if (strip_tags($_POST['password']) != strip_tags($_POST['passwordrepeat'])) {
+				$_SESSION['differentpasswords'] = true;
+				Route::redirect('user/regisration');
+			}
+
+			$data['name'] = strip_tags($_POST['name']);
+			$data['surname'] = strip_tags($_POST['surname']);
+			$data['email'] = strip_tags($_POST['email']);
+			$data['number'] = strip_tags($_POST['phone']);
+			$data['userlevel'] = 3;
+			$data['password'] = password_hash(strip_tags($_POST['name']), PASSWORD_DEFAULT);
+
+			$data['id'] = $user->insertRecord($data);
+
+			Auth::authorize($data);
+			Route::redirect('user/registration');
+		} else if (Auth::check()) {
+			Route::redirect('user');
 		} else {
 			$this->view->generate('user_registration_view.php');
 		}
