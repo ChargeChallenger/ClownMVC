@@ -21,7 +21,7 @@ class UserController extends Controller
 			$user = new UserModel;
 			$data = $user->getByEMail(strip_tags($_POST['email']));
 			if (!is_null($data)) {
-				if ($data['password'] == strip_tags($_POST['password'])) {
+				if (password_verify(strip_tags($_POST['password']), $data['password'])) {
 					Auth::authorize($data);
 					Route::redirect("home");
 				} else {
