@@ -88,6 +88,12 @@ class UserController extends Controller
 		}
 	}
 
+	function logout()
+	{
+		Auth::deauthorize();
+		Route::redirect('home');
+	}
+
 	function admin_index()
 	{
 		$users = new UserModel;
