@@ -2,6 +2,7 @@
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/CategoryModel.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/CatalogModel.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/core/auth.php";
 
 class CategoryController extends Controller
 {
@@ -12,6 +13,14 @@ class CategoryController extends Controller
 
 	function admin_index()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		$categories = new CategoryModel;
 		$data['categories'] = $categories->getAll();
 		$this->view->generate('admin_category_view.php', $data);
@@ -19,6 +28,14 @@ class CategoryController extends Controller
 
 	function admin_add()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		if (!empty($_POST['name'])) {
 			$data['name'] = $_POST['name'];
 			if (!empty($_POST['status'])) {
@@ -36,6 +53,14 @@ class CategoryController extends Controller
 
 	function admin_edit()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		if (!empty($_POST['edit'])) {
 			$data['name'] = $_POST['name'];
 			if (!empty($_POST['status'])) {
@@ -55,6 +80,14 @@ class CategoryController extends Controller
 
 	function admin_delete()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(1)) {
+			Route::redirect('user');
+		}
+
 		if (!empty($_POST['delete'])) {
 			$cat = new CategoryModel;
 			$cat->deleteByID($_POST['id']);

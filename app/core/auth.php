@@ -28,7 +28,7 @@ class Auth
 
 	public function checkLevel($level)
 	{
-		if ($_SESSION['userlevel'] >= $level)
+		if ($_SESSION['userlevel'] <= $level)
 			return true;
 		else
 			return false;

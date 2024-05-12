@@ -12,7 +12,7 @@
 						<div class="row">
 							<? if ($_SESSION['userlevel'] < 3) : ?>
 								<div class="col">
-									<a href="/admin" class="btn btn-danger" style="width: 100%;">Перейти в админ-панель</a>
+									<a href="/admin" class="btn btn-primary" style="width: 100%;">Админ-панель</a>
 								</div>
 							<? endif; ?>
 							<div class="col">

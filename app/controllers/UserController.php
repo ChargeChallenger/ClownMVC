@@ -21,9 +21,9 @@ class UserController extends Controller
 			$user = new UserModel;
 			$data = $user->getByEMail(strip_tags($_POST['email']));
 			if (!is_null($data)) {
-				if (password_verify(strip_tags($_POST['password']), $data['password'])) {
+				if (md5(strip_tags($_POST['password']) == $data['password'])) {
 					Auth::authorize($data);
-					Route::redirect("home");
+					Route::redirect("user");
 				} else {
 					$_SESSION['wrongpass'] = "true";
 					Route::redirect("user/login");
@@ -75,7 +75,7 @@ class UserController extends Controller
 			$data['email'] = strip_tags($_POST['email']);
 			$data['number'] = strip_tags($_POST['phone']);
 			$data['userlevel'] = 3;
-			$data['password'] = password_hash(strip_tags($_POST['name']), PASSWORD_DEFAULT);
+			$data['password'] = md5(strip_tags($_POST['name']));
 
 			$data['id'] = $user->insertRecord($data);
 
