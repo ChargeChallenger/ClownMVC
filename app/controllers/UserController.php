@@ -76,6 +76,7 @@ class UserController extends Controller
 			$data['number'] = strip_tags($_POST['phone']);
 			$data['userlevel'] = 3;
 			$data['password'] = md5(strip_tags($_POST['name']));
+			$data['status'] = 1;
 
 			$data['id'] = $user->insertRecord($data);
 

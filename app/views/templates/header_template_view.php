@@ -31,7 +31,8 @@
 				<form class="d-flex">
 					<input class="form-control me-2" type="search" placeholder="Поиск по костюмам" aria-label="Search">
 					<button class="btn btn-outline-success" type="submit">Поиск</button>
-					<a href="/user" class="mx-2 btn btn-outline-secondary">Профиль</a>
+					<a href="/user" class="mx-2 btn btn-outline-secondary"><? if (isset($_SESSION['is_auth'])) echo $_SESSION['username'];
+																																	else echo "Войти" ?></a>
 					<a href="#" class="btn btn-outline-secondary" class="btn btn-outline-success">Корзина</a>
 				</form>
 			</div>
