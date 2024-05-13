@@ -1,5 +1,5 @@
-<div class="col">
-	<div class="card">
+<div class="col-3">
+	<div class="card mb-3">
 		<img src="../../images/stock-item.png" class="card-img-top" alt="...">
 		<div class="card-body">
 			<h5 class="card-title">Card title</h5>

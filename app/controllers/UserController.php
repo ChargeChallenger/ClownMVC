@@ -9,7 +9,7 @@ class UserController extends Controller
 	function index()
 	{
 		if (Auth::check()) {
-			$this->view->generate('user_view.php');
+			$this->view->generate('public/user/user_view.php');
 		} else {
 			Route::redirect('user/login');
 		}
@@ -35,7 +35,7 @@ class UserController extends Controller
 		} else if (Auth::check()) {
 			Route::redirect('user');
 		} else {
-			$this->view->generate('user_login_view.php');
+			$this->view->generate('public/user/user_login_view.php');
 		}
 	}
 
@@ -84,7 +84,7 @@ class UserController extends Controller
 		} else if (Auth::check()) {
 			Route::redirect('user');
 		} else {
-			$this->view->generate('user_registration_view.php');
+			$this->view->generate('public/user/user_registration_view.php');
 		}
 	}
 
@@ -108,6 +108,6 @@ class UserController extends Controller
 		$userlevel = new UserLevelModel;
 		$data['users'] = $users->getAll();
 		$data['userlevel'] = $userlevel->getAll();
-		$this->view->generate("admin_user_view.php", $data);
+		$this->view->generate("admin/user/admin_user_view.php", $data);
 	}
 }

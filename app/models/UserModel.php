@@ -29,7 +29,7 @@ class UserModel extends Model
 
 	public function insertRecord($data)
 	{
-		$query = "INSERT INTO user (name, surname, email, number, userlevel, password) VALUES ('" . $data['name'] . "', '" . $data['surname'] . "', '" . $data['email'] . "', '" . $data['number'] . "', '" . $data['userlevel'] . "', '" . $data['password'] . "')";
+		$query = "INSERT INTO user (name, surname, email, number, userlevel, password, status) VALUES ('" . $data['name'] . "', '" . $data['surname'] . "', '" . $data['email'] . "', '" . $data['number'] . "', '" . $data['userlevel'] . "', '" . $data['password'] . "', '" . $data['status'] . "')";
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
 	}

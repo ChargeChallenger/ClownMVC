@@ -7,7 +7,7 @@ class ThemeController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('theme_view.php');
+		$this->view->generate('public/theme/theme_view.php');
 	}
 
 	function admin_index()
@@ -22,7 +22,7 @@ class ThemeController extends Controller
 
 		$themes = new ThemeModel;
 		$data['themes'] = $themes->getAll();
-		$this->view->generate('admin_theme_view.php', $data);
+		$this->view->generate('admin/theme/admin_theme_view.php', $data);
 	}
 
 	function admin_add()
@@ -46,7 +46,7 @@ class ThemeController extends Controller
 			$newtheme->insertRecord($data);
 			Route::redirect('admin/theme');
 		} else {
-			$this->view->generate('admin_theme_add_view.php');
+			$this->view->generate('admin/theme/admin_theme_add_view.php');
 		}
 	}
 
@@ -73,7 +73,7 @@ class ThemeController extends Controller
 		} else if (!empty($_GET['id'])) {
 			$theme = new ThemeModel;
 			$data = $theme->getByID($_GET['id']);
-			$this->view->generate('admin_theme_edit_view.php', $data);
+			$this->view->generate('admin/theme/admin_theme_edit_view.php', $data);
 		}
 	}
 
@@ -96,7 +96,7 @@ class ThemeController extends Controller
 			$catalog = new CatalogModel;
 			$data['theme'] = $theme->getByID($_GET['id']);
 			$data['check'] = $catalog->checkByParentThemeID($_GET['id']);
-			$this->view->generate('admin_theme_delete_view.php', $data);
+			$this->view->generate('admin/theme/admin_theme_delete_view.php', $data);
 		}
 	}
 }

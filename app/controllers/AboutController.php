@@ -4,6 +4,6 @@ class AboutController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('about_view.php');
+		$this->view->generate('public/about/about_view.php');
 	}
 }

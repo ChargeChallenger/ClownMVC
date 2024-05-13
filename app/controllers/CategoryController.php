@@ -6,11 +6,6 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/app/core/auth.php";
 
 class CategoryController extends Controller
 {
-	function index()
-	{
-		$this->view->generate('catalog_view.php');
-	}
-
 	function admin_index()
 	{
 		if (!Auth::check()) {
@@ -23,7 +18,7 @@ class CategoryController extends Controller
 
 		$categories = new CategoryModel;
 		$data['categories'] = $categories->getAll();
-		$this->view->generate('admin_category_view.php', $data);
+		$this->view->generate('admin/category/admin_category_view.php', $data);
 	}
 
 	function admin_add()
@@ -47,7 +42,7 @@ class CategoryController extends Controller
 			$newcategory->insertRecord($data);
 			Route::redirect('admin/category');
 		} else {
-			$this->view->generate('admin_category_add_view.php');
+			$this->view->generate('admin/category/admin_category_add_view.php');
 		}
 	}
 
@@ -74,7 +69,7 @@ class CategoryController extends Controller
 		} else if (!empty($_GET['id'])) {
 			$cat = new CategoryModel;
 			$data = $cat->getByID($_GET['id']);
-			$this->view->generate('admin_category_edit_view.php', $data);
+			$this->view->generate('admin/category/admin_category_edit_view.php', $data);
 		}
 	}
 
@@ -97,7 +92,7 @@ class CategoryController extends Controller
 			$catalog = new CatalogModel;
 			$data['cat'] = $cat->getByID($_GET['id']);
 			$data['check'] = $catalog->checkByParentThemeID($_GET['id']);
-			$this->view->generate('admin_theme_delete_view.php', $data);
+			$this->view->generate('admin/category/admin_category_delete_view.php', $data);
 		}
 	}
 }

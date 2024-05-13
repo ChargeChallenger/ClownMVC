@@ -1,10 +1,12 @@
 <?php
 
+require_once $_SERVER['DOCUMENT_ROOT'] . '/app/core/auth.php';
+
 class OrderController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('catalog_view.php');
+		$this->view->generate('public/catalog/catalog_view.php');
 	}
 
 	function admin_index()
@@ -17,6 +19,6 @@ class OrderController extends Controller
 			Route::redirect('user');
 		}
 
-		$this->view->generate('admin_order_view.php');
+		$this->view->generate('admin/order/admin_order_view.php');
 	}
 }
