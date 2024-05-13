@@ -11,6 +11,11 @@ class CatalogController extends Controller
 		$this->view->generate('public/catalog/catalog_view.php');
 	}
 
+	function detail()
+	{
+		$this->view->generate('public/catalog/catalog_detail_view.php');
+	}
+
 	function admin_index()
 	{
 		if (!Auth::check()) {
@@ -29,5 +34,22 @@ class CatalogController extends Controller
 		$data['theme'] = $theme->getAll();
 
 		$this->view->generate('admin/catalog/admin_catalog_view.php', $data);
+	}
+
+	function admin_add()
+	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
+		$category = new CategoryModel;
+		$theme = new ThemeModel;
+		$data['category'] = $category->getAll();
+		$data['theme'] = $theme->getAll();
+		$this->view->generate('admin/catalog/admin_catalog_add_view.php', $data);
 	}
 }
