@@ -12,6 +12,11 @@ class CatalogModel extends Model
 		return $this->DB()->query("SELECT * FROM costumeitems")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getByID($id)
+	{
+		return $this->DB()->query("SELECT * FROM costumeitems WHERE id = " . $id)->fetch_assoc();
+	}
+
 	public function checkByParentCategoryID($id)
 	{
 		$result = $this->DB()->query("SELECT exists(select * from costumeitems where categoryid =" . $id . ") as res")->fetch_assoc();
@@ -22,5 +27,11 @@ class CatalogModel extends Model
 	{
 		$result = $this->DB()->query("SELECT exists(select * from costumeitems where themeid =" . $id . ") as res")->fetch_assoc();
 		return $result['res'];
+	}
+
+	public function insertRecord($data)
+	{
+		$query = "INSERT INTO costumeitems (name, description, imgpath, status, tariff, categoryid, themeid) VALUES ('" . $data['name'] . "', '" . $data['desc'] . "', '" . $data['imgpath'] . "', '" . $data['status'] . "', '" . $data['tariff'] . "' ,'" . $data['categoryid'] . "', '" . $data['themeid'] . "')";
+		$this->DB()->query($query);
 	}
 }

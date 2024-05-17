@@ -46,10 +46,52 @@ class CatalogController extends Controller
 			Route::redirect('user');
 		}
 
-		$category = new CategoryModel;
-		$theme = new ThemeModel;
-		$data['category'] = $category->getAll();
-		$data['theme'] = $theme->getAll();
-		$this->view->generate('admin/catalog/admin_catalog_add_view.php', $data);
+		if (!empty($_POST['name'])) {
+
+			$data['name'] = strip_tags($_POST['name']);
+			$data['desc'] = strip_tags($_POST['desc']);
+
+			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+				$temp = explode(".", $_FILES["image"]["name"]);
+				$newfilename = round(microtime(true)) . '.' . end($temp);
+				$data['imgpath'] = '/images/costumes/' . $newfilename;
+				$path = $_SERVER['DOCUMENT_ROOT'] . $data['imgpath'];
+				move_uploaded_file($_FILES['image']["tmp_name"], $path);
+			} else
+				$data['imgpath'] = 'default';
+
+			if (!empty($_POST['status'])) {
+				$data['status'] = 1;
+			} else {
+				$data['status'] = 0;
+			}
+
+			$data['tariff'] = strip_tags($_POST['tariff']);
+			$data['categoryid'] = $_POST['categoryid'];
+			$data['themeid'] = $_POST['themeid'];
+
+			$catalog = new CatalogModel;
+			$catalog->insertRecord($data);
+			Route::redirect('admin/catalog');
+		} else {
+			$category = new CategoryModel;
+			$theme = new ThemeModel;
+			$data['category'] = $category->getAll();
+			$data['theme'] = $theme->getAll();
+			$this->view->generate('admin/catalog/admin_catalog_add_view.php', $data);
+		}
+	}
+
+	function admin_edit()
+	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
+		$this->view->generate('admin/catalog/admin_catalog_edit_view.php');
 	}
 }
