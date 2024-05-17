@@ -92,6 +92,37 @@ class CatalogController extends Controller
 			Route::redirect('user');
 		}
 
-		$this->view->generate('admin/catalog/admin_catalog_edit_view.php');
+		if (!empty($_POST['edit'])) {
+			die();
+		} else {
+			$catalog = new CatalogModel();
+			$category = new CategoryModel();
+			$theme = new ThemeModel();
+			$data['catalog'] = $catalog->getByID($_GET['id']);
+			$data['category'] = $category->getAll();
+			$data['theme'] = $theme->getAll();
+			$this->view->generate('admin/catalog/admin_catalog_edit_view.php', $data);
+		}
+	}
+
+	function admin_delete()
+	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
+		$catalog = new CatalogModel();
+
+		if (!empty($_POST['delete'])) {
+			$catalog->deleteByID($_POST['id']);
+			Route::redirect('admin/catalog');
+		} else {
+			$data['catalog'] = $catalog->getByID($_GET['id']);
+			$this->view->generate('admin/catalog/admin_catalog_delete_view.php', $data);
+		}
 	}
 }

@@ -29,6 +29,12 @@ class CatalogModel extends Model
 		return $result['res'];
 	}
 
+	public function deleteByID($id)
+	{
+		$query = "DELETE FROM costumeitems WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
 	public function insertRecord($data)
 	{
 		$query = "INSERT INTO costumeitems (name, description, imgpath, status, tariff, categoryid, themeid) VALUES ('" . $data['name'] . "', '" . $data['desc'] . "', '" . $data['imgpath'] . "', '" . $data['status'] . "', '" . $data['tariff'] . "' ,'" . $data['categoryid'] . "', '" . $data['themeid'] . "')";

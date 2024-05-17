@@ -47,8 +47,8 @@
 						<? } ?>
 					</td>
 					<td>
-						<a type="button" class="btn btn-warning btn-sm" href="/admin/catalog/edit/?id=<?= $category['id'] ?>">Изменить</a>
-						<a type="button" class="btn btn-danger btn-sm" href="/admin/catalog/delete/?id=<?= $category['id'] ?>">Удалить</a>
+						<a type="button" class="btn btn-warning btn-sm" href="/admin/catalog/edit/?id=<?= $catitem['id'] ?>">Изменить</a>
+						<a type="button" class="btn btn-danger btn-sm" href="/admin/catalog/delete/?id=<?= $catitem['id'] ?>">Удалить</a>
 					</td>
 				</tr>
 			<? endforeach; ?>
