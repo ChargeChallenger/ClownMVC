@@ -29,6 +29,12 @@ class CatalogModel extends Model
 		return $result['res'];
 	}
 
+	public function updateByID($id, $data)
+	{
+		$query = "UPDATE costumeitems SET name = '" . $data['name'] . "', description = '" . $data['description'] . "', imgpath = '" . $data['imgpath'] . "', status = '" . $data['status'] . "', tariff = '" . $data['tariff'] . "', categoryid = '" . $data['categoryid'] . "', themeid = '" . $data['themeid'] . "' WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
 	public function deleteByID($id)
 	{
 		$query = "DELETE FROM costumeitems WHERE id = " . $id;

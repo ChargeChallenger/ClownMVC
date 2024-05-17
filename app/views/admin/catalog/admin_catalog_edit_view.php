@@ -5,7 +5,9 @@
 		<h1 class="me-2">Изменение костюма</h1>
 		<div class="card mt-3">
 			<div class="card-body">
-				<form id="catalog" enctype="multipart/form-data" action="/admin/catalog/add" method="post">
+				<form id="catalog" enctype="multipart/form-data" action="/admin/catalog/edit" method="post">
+					<input type="hidden" name="edit" value="edit">
+					<input type="hidden" name="id" value="<?= $_GET['id'] ?>">
 					<div class="mb-3">
 						<label for="nameInput" class="form-label">Название костюма</label>
 						<input type="name" name="name" class="form-control" id="nameInput" required value="<?= $data['catalog']['name'] ?>">

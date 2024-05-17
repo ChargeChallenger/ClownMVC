@@ -92,10 +92,37 @@ class CatalogController extends Controller
 			Route::redirect('user');
 		}
 
+		$catalog = new CatalogModel;
+
 		if (!empty($_POST['edit'])) {
-			die();
+			$data = $catalog->getByID($_POST['id']);
+
+			$data['name'] = strip_tags($_POST['name']);
+			$data['desc'] = strip_tags($_POST['desc']);
+
+			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+				$temp = explode(".", $_FILES["image"]["name"]);
+				$newfilename = round(microtime(true)) . '.' . end($temp);
+				$data['imgpath'] = '/images/costumes/' . $newfilename;
+				$path = $_SERVER['DOCUMENT_ROOT'] . $data['imgpath'];
+				move_uploaded_file($_FILES['image']["tmp_name"], $path);
+			} else
+				$data['imgpath'] = 'default';
+
+			if (!empty($_POST['status'])) {
+				$data['status'] = 1;
+			} else {
+				$data['status'] = 0;
+			}
+
+			$data['tariff'] = strip_tags($_POST['tariff']);
+			$data['categoryid'] = $_POST['categoryid'];
+			$data['themeid'] = $_POST['themeid'];
+
+			$catalog->updateByID($_POST['id'], $data);
+			Route::redirect('admin/catalog');
 		} else {
-			$catalog = new CatalogModel();
+
 			$category = new CategoryModel();
 			$theme = new ThemeModel();
 			$data['catalog'] = $catalog->getByID($_GET['id']);
