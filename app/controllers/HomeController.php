@@ -1,13 +1,17 @@
 <?php
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/UserModel.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/CatalogModel.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/core/auth.php';
 
 class HomeController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('public/home/home_view.php');
+		$catalog = new CatalogModel;
+		$data['catalogrecent'] = $catalog->getRecent(4);
+		$data['catalogpopular'] = $catalog->getRecent(4);
+		$this->view->generate('public/home/home_view.php', $data);
 	}
 
 	function admin_index()

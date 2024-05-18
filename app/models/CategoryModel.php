@@ -12,6 +12,11 @@ class CategoryModel extends Model
 		return $this->DB()->query("SELECT * FROM categories")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getAllActive()
+	{
+		return $this->DB()->query("SELECT * FROM categories where status = 1")->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getByID($id)
 	{
 		return $this->DB()->query("SELECT * FROM categories WHERE id = " . $id)->fetch_assoc();

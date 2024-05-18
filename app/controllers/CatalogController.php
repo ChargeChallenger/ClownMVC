@@ -8,12 +8,27 @@ class CatalogController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('public/catalog/catalog_view.php');
+		$catalog = new CatalogModel;
+		$category = new CategoryModel;
+		$theme = new ThemeModel;
+		$data['catalog'] = $catalog->getAllActive();
+		$data['category'] = $category->getAllActive();
+		$data['theme'] = $theme->getAllActive();
+		$this->view->generate('public/catalog/catalog_view.php', $data);
 	}
 
 	function detail()
 	{
-		$this->view->generate('public/catalog/catalog_detail_view.php');
+		if (!empty($_GET['id'])) {
+			$catalog = new CatalogModel;
+			$category = new CategoryModel;
+			$theme = new ThemeModel;
+			$data['catalog'] = $catalog->getByID($_GET['id']);
+			$data['category'] = $category->getByID($data['catalog']['categoryid']);
+			$data['theme'] = $theme->getByID($data['catalog']['themeid']);
+			$this->view->generate('public/catalog/catalog_detail_view.php', $data);
+		} else
+			Route::redirect('home');
 	}
 
 	function admin_index()

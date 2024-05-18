@@ -12,6 +12,11 @@ class ThemeModel extends Model
 		return $this->DB()->query("SELECT * FROM themes")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getAllActive()
+	{
+		return $this->DB()->query("SELECT * FROM themes where status = 1")->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getByID($id)
 	{
 		return $this->DB()->query("SELECT * FROM themes WHERE id = " . $id)->fetch_assoc();

@@ -12,6 +12,16 @@ class CatalogModel extends Model
 		return $this->DB()->query("SELECT * FROM costumeitems")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getAllActive()
+	{
+		return $this->DB()->query("SELECT * FROM costumeitems where status = 1")->fetch_all(MYSQLI_ASSOC);
+	}
+
+	public function getRecent($amount)
+	{
+		return $this->DB()->query("SELECT * FROM costumeitems ORDER BY id DESC LIMIT " . $amount)->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getByID($id)
 	{
 		return $this->DB()->query("SELECT * FROM costumeitems WHERE id = " . $id)->fetch_assoc();

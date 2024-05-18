@@ -12,7 +12,7 @@
 			</div>
 			<div class="col-10">
 				<div class="row">
-					<? for ($i = 0; $i < 20; $i++) {
+					<? foreach ($data['catalog'] as $catalog) {
 						require  $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/good_card.php' ?>
 					<? } ?>
 				</div>

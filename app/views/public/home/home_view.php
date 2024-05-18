@@ -20,8 +20,8 @@
 		</div>
 	</div>
 
-	<div class="row row-cols-5 row-cols-md-4 g-4">
-		<? for ($i = 0; $i < 4; $i++) {
+	<div class="row row-cols-5 row-cols-md-4 row-cols-sm-9 g-4">
+		<? foreach ($data['catalogrecent'] as $catalog) {
 			include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/good_card.php'; ?>
 		<? } ?>
 	</div>
@@ -36,8 +36,8 @@
 		</div>
 	</div>
 
-	<div class="row row-cols-5 row-cols-md-4 g-4">
-		<? for ($i = 0; $i < 4; $i++) {
+	<div class="row row-cols-5 row-cols-md-4 row-cols-sm-8 g-4">
+		<? foreach ($data['catalogpopular'] as $catalog) {
 			include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/good_card.php'; ?>
 		<? } ?>
 
