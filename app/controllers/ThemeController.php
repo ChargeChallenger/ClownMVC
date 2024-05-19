@@ -8,7 +8,9 @@ class ThemeController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('public/theme/theme_view.php');
+		$theme = new ThemeModel;
+		$data['theme'] = $theme->getAllActive();
+		$this->view->generate('public/theme/theme_view.php', $data);
 	}
 
 	function admin_index()

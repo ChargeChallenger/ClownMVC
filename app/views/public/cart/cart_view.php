@@ -13,15 +13,24 @@
 						<div class="col-auto">
 							<h5>Элемент корзины</h5>
 						</div>
-
+						<div class="col-auto">
+							<div class="input-group">
+								<span class="input-group-text" id="basic-addon1">Количество</span>
+								<input type="number" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+							</div>
+						</div>
+						<div class="col-auto">
+							<a href="#" class="btn btn-danger">Удалить</a>
+						</div>
 					</div>
 				<? endfor; ?>
 			</div>
 			<div class="col-4">
-				<div class="card">
+				<div class="card py-3 px-4">
 					<h3>
 						Суммарная стоимость:
 					</h3>
+					<a href="#" class="btn btn-success">Перейти к оформлению</a>
 				</div>
 			</div>
 		</div>
