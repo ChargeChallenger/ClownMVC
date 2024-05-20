@@ -5,7 +5,7 @@
 		<div class="card-body">
 			<h5 class="card-title"><a href="/catalog/detail/?id=<?= $catalog['id'] ?>"><?= $catalog['name'] ?></a></h5>
 			<p><?= $catalog['tariff'] ?> руб\сут</p>
-			<a href="#" class="btn btn-success">Арендовать</a>
+			<a href="/catalog/detail/?id=<?= $catalog['id'] ?>" class="btn btn-success">Подробнее</a>
 		</div>
 	</div>
 </div>
