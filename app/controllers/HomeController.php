@@ -10,7 +10,7 @@ class HomeController extends Controller
 	{
 		$catalog = new CatalogModel;
 		$data['catalogrecent'] = $catalog->getRecent(4);
-		$data['catalogpopular'] = $catalog->getRecent(4);
+		$data['catalogpopular'] = $catalog->getPopular(4);
 		$this->view->generate('public/home/home_view.php', $data);
 	}
 

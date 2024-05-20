@@ -59,6 +59,7 @@ class CatalogController extends Controller
 			$catalog = new CatalogModel;
 			$category = new CategoryModel;
 			$theme = new ThemeModel;
+			$catalog->updateViewsByID($_GET['id']);
 			$data['catalog'] = $catalog->getByID($_GET['id']);
 			$data['category'] = $category->getByID($data['catalog']['categoryid']);
 			$data['theme'] = $theme->getByID($data['catalog']['themeid']);

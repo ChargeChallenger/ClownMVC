@@ -32,6 +32,11 @@ class CatalogModel extends Model
 		return $this->DB()->query("SELECT * FROM costumeitems ORDER BY id DESC LIMIT " . $amount)->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getPopular($amount)
+	{
+		return $this->DB()->query("SELECT * FROM costumeitems ORDER BY views DESC LIMIT " . $amount)->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getByID($id)
 	{
 		return $this->DB()->query("SELECT * FROM costumeitems WHERE id = " . $id)->fetch_assoc();
@@ -52,6 +57,12 @@ class CatalogModel extends Model
 	public function updateByID($id, $data)
 	{
 		$query = "UPDATE costumeitems SET name = '" . $data['name'] . "', description = '" . $data['description'] . "', imgpath = '" . $data['imgpath'] . "', status = '" . $data['status'] . "', tariff = '" . $data['tariff'] . "', categoryid = '" . $data['categoryid'] . "', themeid = '" . $data['themeid'] . "' WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
+	public function updateViewsByID($id)
+	{
+		$query = "UPDATE costumeitems SET views = views + 1 WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
 
