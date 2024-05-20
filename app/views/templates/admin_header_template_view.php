@@ -23,6 +23,9 @@
 						<a class="nav-link" href="/admin/catalog">Костюмы</a>
 					</li>
 					<li class="nav-item">
+						<a class="nav-link" href="/admin/size">Размеры</a>
+					</li>
+					<li class="nav-item">
 						<a class="nav-link" href="/admin/category">Категории</a>
 					</li>
 					<li class="nav-item">
@@ -35,7 +38,7 @@
 						<a class="nav-link" href="/home">Перейти в клиентскую версию</a>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link" href="#">Выйти</a>
+						<a class="nav-link" href="/user/logout">Выйти</a>
 					</li>
 				</ul>
 			</div>
