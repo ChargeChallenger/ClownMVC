@@ -11,7 +11,43 @@ class CatalogController extends Controller
 		$catalog = new CatalogModel;
 		$category = new CategoryModel;
 		$theme = new ThemeModel;
-		$data['catalog'] = $catalog->getAllActive();
+
+		$parameters = "";
+
+		if (!empty($_GET['category'])) {
+			$parameters .= "categoryid = " . strip_tags($_GET['category']);
+		}
+
+		if (!empty($_GET['theme'])) {
+			if (strlen($parameters) > 0) {
+				$parameters .= " AND ";
+			}
+
+			$parameters .= "themeid = " . strip_tags($_GET['theme']);
+		}
+
+		if (!empty($_GET['tariffmin'])) {
+			if (strlen($parameters) > 0) {
+				$parameters .= " AND ";
+			}
+
+			$parameters .= "tariff >= " . strip_tags($_GET['tariffmin']);
+		}
+
+		if (!empty($_GET['tariffmax'])) {
+			if (strlen($parameters) > 0) {
+				$parameters .= " AND ";
+			}
+
+			$parameters .= "tariff <= " . strip_tags($_GET['tariffmax']);
+		}
+
+		if (strlen($parameters) > 0) {
+			$data['catalog'] = $catalog->getAllActiveByParameters($parameters);
+		} else {
+			$data['catalog'] = $catalog->getAllActive();
+		}
+
 		$data['category'] = $category->getAllActive();
 		$data['theme'] = $theme->getAllActive();
 		$this->view->generate('public/catalog/catalog_view.php', $data);

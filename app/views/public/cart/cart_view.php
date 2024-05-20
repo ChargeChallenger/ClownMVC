@@ -30,7 +30,7 @@
 					<h3>
 						Суммарная стоимость:
 					</h3>
-					<a href="#" class="btn btn-success">Перейти к оформлению</a>
+					<a href="/order/" class="btn btn-success">Перейти к оформлению</a>
 				</div>
 			</div>
 		</div>

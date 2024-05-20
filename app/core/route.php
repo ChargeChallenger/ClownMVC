@@ -28,7 +28,9 @@ class Route
 			}
 		}
 
-		$controller_name = ucfirst($controller_name);
+		$controller_name = explode('?', $controller_name);
+
+		$controller_name = ucfirst($controller_name[0]);
 
 		$controller_name = $controller_name . 'Controller';
 
