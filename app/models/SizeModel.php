@@ -11,4 +11,27 @@ class SizeModel extends Model
 	{
 		return $this->DB()->query("SELECT * FROM sizes")->fetch_all(MYSQLI_ASSOC);
 	}
+
+	public function getByID($id)
+	{
+		return $this->DB()->query("SELECT * FROM sizes WHERE id = " . $id)->fetch_assoc();
+	}
+
+	public function updateByID($id, $data)
+	{
+		$query = "UPDATE sizes SET sizename = '" . $data['sizename'] . "', sizenumberlow = '" . $data['sizenumberlow'] . "', sizenumberhigh = '" . $data['sizenumberhigh'] . "' WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
+	public function deleteByID($id)
+	{
+		$query = "DELETE FROM sizes WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
+	public function insertRecord($data)
+	{
+		$query = "INSERT INTO sizes (sizename, sizenumberlow, sizenumberhigh) VALUES ('" . $data['sizename'] . "', '" . $data['sizenumberlow'] . "', '" . $data['sizenumberhigh'] . "')";
+		$this->DB()->query($query);
+	}
 }

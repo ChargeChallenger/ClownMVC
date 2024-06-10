@@ -17,7 +17,7 @@ class SizeController extends Controller
 
 		$size = new SizeModel;
 		$data['size'] = $size->getAll();
-		$this->view->generate('admin/size/admin_size_view.php');
+		$this->view->generate('admin/size/admin_size_view.php', $data);
 	}
 
 	function admin_add()
@@ -30,7 +30,15 @@ class SizeController extends Controller
 			Route::redirect('user');
 		}
 
-		$this->view->generate('admin/size/admin_size_view.php');
+		if (!empty($_POST['name'])) {
+			$data['sizename'] = strip_tags($_POST['name']);
+			$data['sizenumberlow'] = strip_tags($_POST['low']);
+			$data['sizenumberhigh'] = strip_tags($_POST['high']);
+			$size = new SizeModel;
+			$size->insertRecord($data);
+			Route::redirect('admin/size');
+		} else
+			$this->view->generate('admin/size/admin_size_add_view.php');
 	}
 
 	function admin_edit()
@@ -43,7 +51,18 @@ class SizeController extends Controller
 			Route::redirect('user');
 		}
 
-		$this->view->generate('admin/size/admin_size_view.php');
+		$size = new SizeModel;
+
+		if (!empty($_POST['edit'])) {
+			$data['sizename'] = strip_tags($_POST['name']);
+			$data['sizenumberlow'] = strip_tags($_POST['low']);
+			$data['sizenumberhigh'] = strip_tags($_POST['high']);
+			$size->updateByID($_POST['id'], $data);
+			Route::redirect('admin/size');
+		} else {
+			$data = $size->getByID($_GET['id']);
+			$this->view->generate('admin/size/admin_size_edit_view.php', $data);
+		}
 	}
 
 	function admin_delete()
@@ -56,6 +75,11 @@ class SizeController extends Controller
 			Route::redirect('user');
 		}
 
-		$this->view->generate('admin/size/admin_size_view.php');
+		if (!empty($_POST['delete'])) {
+			$size = new SizeModel;
+			$size->deleteByID(strip_tags($_POST['id']));
+			Route::redirect('admin/size');
+		} else
+			$this->view->generate('admin/size/admin_size_delete_view.php');
 	}
 }

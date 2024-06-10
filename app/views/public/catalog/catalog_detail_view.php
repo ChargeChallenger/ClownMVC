@@ -2,6 +2,7 @@
 
 <div class="headpadding">
 	<div class="container">
+		<input type="hidden" name="goodid" value="<?= $_GET['id'] ?>">
 		<h1 class="mb-3"><?= $data['catalog']['name'] ?></h1>
 		<div class="row">
 			<div class="col-5">
@@ -15,7 +16,7 @@
 					<p><?= $data['catalog']['description'] ?></p>
 					<h3>Доступные размеры:</h3>
 					<p>надо доделать размеры</p>
-					<a class="btn btn-success" href="">Добавить к аренде</a>
+					<button class="btn btn-success" onclick="addToCart()">Добавить к аренде</button>
 				</div>
 			</div>
 		</div>

@@ -3,7 +3,7 @@
 <div class="container">
 	<div class="col mt-3">
 		<h1 class="me-2">Список размеров</h1>
-		<a type="button my-4" class="btn btn-success" href="/admin/category/add">Добавить размер</a>
+		<a type="button my-4" class="btn btn-success" href="/admin/size/add">Добавить размер</a>
 	</div>
 	<table class="table table-striped">
 		<thead>
@@ -23,8 +23,8 @@
 						<?= $size['sizenumberlow'] ?> - <?= $size['sizenumberhigh'] ?>
 					</td>
 					<td>
-						<a type="button" class="btn btn-warning btn-sm" href="/admin/category/edit/?id=<?= $size['id'] ?>">Изменить</a>
-						<a type="button" class="btn btn-danger btn-sm" href="/admin/category/delete/?id=<?= $size['id'] ?>">Удалить</a>
+						<a type="button" class="btn btn-warning btn-sm" href="/admin/size/edit/?id=<?= $size['id'] ?>">Изменить</a>
+						<a type="button" class="btn btn-danger btn-sm" href="/admin/size/delete/?id=<?= $size['id'] ?>">Удалить</a>
 					</td>
 				</tr>
 			<? } ?>
