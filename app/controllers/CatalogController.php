@@ -4,6 +4,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/app/core/auth.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/CatalogModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/CategoryModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/ThemeModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/SizeModel.php";
 class CatalogController extends Controller
 {
 	function index()
@@ -128,8 +129,10 @@ class CatalogController extends Controller
 		} else {
 			$category = new CategoryModel;
 			$theme = new ThemeModel;
+			$size = new SizeModel;
 			$data['category'] = $category->getAll();
 			$data['theme'] = $theme->getAll();
+			$data['size'] = $size->getAll();
 			$this->view->generate('admin/catalog/admin_catalog_add_view.php', $data);
 		}
 	}
