@@ -22,9 +22,9 @@
 					<li class="nav-item">
 						<a class="nav-link" href="/admin/catalog">Костюмы</a>
 					</li>
-					<li class="nav-item">
+					<!-- <li class="nav-item">
 						<a class="nav-link" href="/admin/size">Размеры</a>
-					</li>
+					</li> -->
 					<li class="nav-item">
 						<a class="nav-link" href="/admin/category">Категории</a>
 					</li>

@@ -51,56 +51,61 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-6 mt-3">
+			<!-- <div class="col-6 mt-3">
 				<h1 class="me-2">Добавление размеров</h1>
 				<div class="card mt-3">
 					<div class="card-body">
 						<div class="mb-3">
 							<label for="nameInput" class="form-label">Доступные размеры</label>
-							<select class="form-select" aria-label="Default select example" name="themeid" form="catalog">
-								<option selected value="null" id="sizeselection">Не выбрано</option>
+							<select class="form-select" aria-label="Default select example" id="sizeselection" form="catalog">
+								<option selected value="null">Не выбрано</option>
 								<? foreach ($data['size'] as $size) : ?>
 									<option value="<?= $size['id'] ?>"><?= $size['sizename'] ?> (<?= $size['sizenumberlow'] ?>-<?= $size['sizenumberhigh'] ?>)</option>
 								<? endforeach; ?>
 							</select>
-							<button class="btn btn-success mt-3" onclick="addSize()">Добавить</button>
+							<button class="btn btn-success mt-3" type="button" onclick="addSize()">Добавить</button>
+							<button class="btn btn-danger mt-3" type="button" onclick="deleteSize()">Удалить последний добавленный размер</button>
 						</div>
 						<h5>Список выбранных размеров костюма:</h5>
-						<div class="sizelist" id="list">
-
-							<div class="border border-secondary p-2" id="size1">
-								<div class="row justify-content-between">
-									<div class="col-3">
-										Size Item
-									</div>
-									<div class="col-3">
-										<button class="btn btn-danger">Удалить</button>
-									</div>
-								</div>
-							</div>
+						<div class="sizelist" id="sizelist">
 
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 		</div>
 
 	</form>
 
 </div>
-<script>
+<!-- <script>
 	function addSize() {
 		var e = document.getElementById('sizeselection');
 		var value = e.value;
 		if (value != 'null') {
 			var text = e.options[e.selectedIndex].text;
-			var list = document.getElementById
+			alert(text);
+			var list = document.getElementById('sizelist');
+			var amount = document.querySelectorAll('.sizeitemnew').length
+			list.innerHTML += `<div class="border border-secondary p-2 sizeitemnew" id="size${amount}">
+			<input type="hidden" name="sizeid[${amount}]" value='${value}'>
+								<div class="row justify-content-between">
+									<div class="col-3">
+										${text}
+									</div>
+									
+								</div>
+							</div>`;
 		}
 	}
 
 	function deleteSize() {
-
+		var amount = document.querySelectorAll('.sizeitemnew').length;
+		var sizename = 'size' + (amount - 1);
+		alert(sizename);
+		var size = document.getElementById(sizename);
+		size.remove();
 	}
-</script>
+</script> -->
 
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/admin_footer_template_view.php' ?>

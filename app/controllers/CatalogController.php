@@ -100,6 +100,8 @@ class CatalogController extends Controller
 		}
 
 		if (!empty($_POST['name'])) {
+			var_dump($_POST);
+			die();
 
 			$data['name'] = strip_tags($_POST['name']);
 			$data['desc'] = strip_tags($_POST['desc']);
