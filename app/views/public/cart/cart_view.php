@@ -3,37 +3,44 @@
 <div class="headpadding">
 	<div class="container">
 		<h1 class="mb-3">Корзина</h1>
-		<div class="row">
-			<div class="col-8 ">
-				<? for ($i = 0; $i < 10; $i++) : ?>
-					<div class="card py-3 px-4 mb-1 hstack align-items-center">
-						<div class="col-auto">
-							<?= $i + 1 ?>.
-						</div>
-						<div class="col-auto">
-							<h5>Элемент корзины</h5>
-						</div>
-						<div class="col-auto">
-							<div class="input-group">
-								<span class="input-group-text" id="basic-addon1">Количество</span>
-								<input type="number" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+		<? if (!empty($_SESSION['cart'])) : ?>
+			<div class="row">
+				<div class="col-8 ">
+					<? $sum = 0; ?>
+					<? foreach ($_SESSION['cart'] as $cartitem) : ?>
+						<? $catalog = new CatalogModel; ?>
+						<? $catalogdata = $catalog->getByID($cartitem['id']) ?>
+						<? $sum += $catalogdata['tariff'] ?>
+						<? $i = 1; ?>
+						<div class="card py-3 px-4 mb-1 hstack align-items-center" id="cart<?= $cartitem['id'] ?>">
+							<div class="col-auto">
+								<?= $i ?>.
+							</div>
+							<div class="col-auto mx-2">
+								<?= $catalogdata['name'] ?>
+							</div>
+							<div class="col-auto mx-3">
+								Стоимость: <?= $catalogdata['tariff'] ?>
+							</div>
+							<div class="col-auto">
+								<button type="button" class="btn btn-danger" onclick="removeFromCart(<?= $cartitem['id'] ?>)">Удалить</button>
 							</div>
 						</div>
-						<div class="col-auto">
-							<a href="#" class="btn btn-danger">Удалить</a>
-						</div>
+						<? $i += 1; ?>
+					<? endforeach; ?>
+				</div>
+				<div class="col-4">
+					<div class="card py-3 px-4">
+						<h3>
+							Суммарная стоимость: <?= $sum ?>
+						</h3>
+						<a href="/order/" class="btn btn-success">Перейти к оформлению</a>
 					</div>
-				<? endfor; ?>
-			</div>
-			<div class="col-4">
-				<div class="card py-3 px-4">
-					<h3>
-						Суммарная стоимость:
-					</h3>
-					<a href="/order/" class="btn btn-success">Перейти к оформлению</a>
 				</div>
 			</div>
-		</div>
+		<? else : ?>
+			<h5>Здесь пока пусто</h5>
+		<? endif; ?>
 	</div>
 </div>
 

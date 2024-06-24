@@ -25,6 +25,13 @@ class CartController extends Controller
 			die();
 		}
 
+		$catalog = new CatalogModel;
+		if (!$catalog->isActive($_GET['id'])) {
+			$result['description'] = "item is not active or even exist";
+			echo json_encode($result);
+			die();
+		}
+
 		if (isset($_SESSION['cart'])) {
 			$array = $_SESSION['cart'];
 		} else {
@@ -33,8 +40,8 @@ class CartController extends Controller
 
 		$itemdetail['id'] = $_GET['id'];
 		$itemdetail['amount'] = 1;
-		$itemdetail['datestart'] = date('YYYY-MM-DD');
-		$itemdetail['dateend'] = date('YYYY-MM-DD', strtotime("+1 day"));
+		$itemdetail['datestart'] = date('Y-M-D');
+		$itemdetail['dateend'] = date('Y-M-D', strtotime("+1 day"));
 		$itemdetail['size'] = 1;
 
 		array_push($array, $itemdetail);
@@ -49,8 +56,46 @@ class CartController extends Controller
 
 	function clear()
 	{
+		$result = [
+			'type' => 'failed',
+			'description' => 'cart is not created',
+		];
+
 		if (isset($_SESSION['cart'])) {
 			unset($_SESSION['cart']);
+			$result['type'] = 'success';
+			$result['desciption'] = 'cart cleared';
 		}
+
+		echo json_encode($result);
+	}
+
+	function removebyid()
+	{
+		$result = [
+			'type' => 'failed',
+			'description' => 'item not found in cart',
+			'goodid' => $_GET['id']
+		];
+
+		foreach ($_SESSION['cart'] as $key => $cartitem) {
+			if ($cartitem['id'] == $_GET['id']) {
+				unset($_SESSION['cart'][$key]);
+				$result['type'] = 'success';
+				$result['desciption'] = 'item removed from cart';
+			}
+		}
+
+		echo json_encode($result);
+	}
+
+	public function checkInCart($id)
+	{
+		foreach ($_SESSION['cart'] as $cartitem) {
+			if ($cartitem['id'] == $id) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

@@ -5,6 +5,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/CatalogModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/CategoryModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/ThemeModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/SizeModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/controllers/CartController.php";
 class CatalogController extends Controller
 {
 	function index()
@@ -60,10 +61,12 @@ class CatalogController extends Controller
 			$catalog = new CatalogModel;
 			$category = new CategoryModel;
 			$theme = new ThemeModel;
+			$cart = new CartController;
 			$catalog->updateViewsByID($_GET['id']);
 			$data['catalog'] = $catalog->getByID($_GET['id']);
 			$data['category'] = $category->getByID($data['catalog']['categoryid']);
 			$data['theme'] = $theme->getByID($data['catalog']['themeid']);
+			$data['isincart'] = $cart->checkInCart($_GET['id']);
 			$this->view->generate('public/catalog/catalog_detail_view.php', $data);
 		} else
 			Route::redirect('home');
@@ -100,8 +103,6 @@ class CatalogController extends Controller
 		}
 
 		if (!empty($_POST['name'])) {
-			var_dump($_POST);
-			die();
 
 			$data['name'] = strip_tags($_POST['name']);
 			$data['desc'] = strip_tags($_POST['desc']);

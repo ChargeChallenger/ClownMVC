@@ -42,6 +42,15 @@ class CatalogModel extends Model
 		return $this->DB()->query("SELECT * FROM costumeitems WHERE id = " . $id)->fetch_assoc();
 	}
 
+	public function isActive($id)
+	{
+		$data = $this->DB()->query("SELECT status FROM costumeitems WHERE id = " . $id)->fetch_assoc();
+		if (!is_null($data) and $data['status'] == 1) {
+			return true;
+		} else
+			return false;
+	}
+
 	public function checkByParentCategoryID($id)
 	{
 		$result = $this->DB()->query("SELECT exists(select * from costumeitems where categoryid =" . $id . ") as res")->fetch_assoc();

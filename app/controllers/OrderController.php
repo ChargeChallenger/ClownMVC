@@ -6,7 +6,11 @@ class OrderController extends Controller
 {
 	function index()
 	{
-		$this->view->generate('public/catalog/catalog_view.php');
+		if (!empty($_SESSION['cart'])) {
+			$this->view->generate('public/order/order_view.php');
+		} else {
+			Route::redirect('cart');
+		}
 	}
 
 	function admin_index()
