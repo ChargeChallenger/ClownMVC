@@ -1,6 +1,7 @@
 <?php
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/core/auth.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/CatalogModel.php';
 
 class OrderController extends Controller
 {

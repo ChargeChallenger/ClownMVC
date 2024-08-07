@@ -7,11 +7,12 @@
 			<div class="row">
 				<div class="col-8 ">
 					<? $sum = 0; ?>
+					<? $i = 1; ?>
 					<? foreach ($_SESSION['cart'] as $cartitem) : ?>
 						<? $catalog = new CatalogModel; ?>
 						<? $catalogdata = $catalog->getByID($cartitem['id']) ?>
 						<? $sum += $catalogdata['tariff'] ?>
-						<? $i = 1; ?>
+
 						<div class="card py-3 px-4 mb-1 hstack align-items-center" id="cart<?= $cartitem['id'] ?>">
 							<div class="col-auto">
 								<?= $i ?>.
