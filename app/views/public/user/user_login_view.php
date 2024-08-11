@@ -12,6 +12,10 @@
 					<? unset($_SESSION['wronguser']);
 						unset($_SESSION['wrongpass']);
 					} ?>
+					<? if (isset($_SESSION['alreadyRegistered'])) { ?>
+						<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Пользователь с этим EMail уже зарегистрирован. Войдите в профиль</div>
+					<? unset($_SESSION['alreadyRegistered']);
+					} ?>
 					<div class="mb-3">
 						<label for="exampleInputEmail1" class="form-label">Электронная почта</label>
 						<input type="email" class="form-control" name="email">

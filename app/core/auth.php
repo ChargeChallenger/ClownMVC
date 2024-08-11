@@ -15,7 +15,7 @@ class Auth
 		unset($_SESSION['is_auth']);
 		unset($_SESSION['userid']);
 		unset($_SESSION['username']);
-		unset($_SESSION['username']);
+		unset($_SESSION['userlevel']);
 	}
 
 	public function check()

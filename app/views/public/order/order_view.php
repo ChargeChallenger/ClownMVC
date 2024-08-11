@@ -3,7 +3,7 @@
 <div class="headpadding">
 	<div class="container">
 		<h1 class="mb-3">Оформление заказа</h1>
-		<form action="">
+		<form action="/order/finalize" method="post">
 			<div class="row">
 				<? if (!Auth::check()) : ?>
 					<div class="col-6">
@@ -11,13 +11,28 @@
 							<h2>
 								Данные о клиенте
 							</h2>
-
+							<div class="mb-3">
+								<label for="exampleInputPassword1" class="form-label">Фамилия</label>
+								<input type="text" name="clientSurname" class="form-control" id="exampleInputPassword1">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputPassword1" class="form-label">Имя</label>
+								<input type="text" name="clientName" class="form-control" id="exampleInputPassword1">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputPassword1" class="form-label">Номер телефона</label>
+								<input type="text" name="clientPhone" class="form-control" id="exampleInputPassword1">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputPassword1" class="form-label">Почта</label>
+								<input type="text" name="clientEmail" class="form-control" id="exampleInputPassword1">
+							</div>
 						</div>
 					</div>
 				<? endif; ?>
 				<div class="col-6">
 					<div class="card mb-2 py-3 px-4">
-						<h2>
+						<h2 class="mb-4">
 							Информация о заказе
 						</h2>
 						<ol class="list-group list-group-numbered">
@@ -44,11 +59,15 @@
 						</h2>
 						<div class="mb-3">
 							<label for="exampleInputPassword1" class="form-label">Адрес</label>
-							<input type="text" class="form-control" id="exampleInputPassword1">
+							<input type="text" name="destinationAddress" class="form-control" id="exampleInputPassword1">
 						</div>
 						<div class="mb-3">
-							<label for="exampleInputPassword1" class="form-label">Дата</label>
-							<input type="text" class="form-control" id="exampleInputPassword1">
+							<label for="exampleInputPassword1" class="form-label">Дата начала аренды</label>
+							<input type="date" name="dateStart" class="form-control" id="exampleInputPassword1">
+						</div>
+						<div class="mb-3">
+							<label for="exampleInputPassword1" class="form-label">Дата окончания аренды</label>
+							<input type="date" name="dateEnd" class="form-control" id="exampleInputPassword1">
 						</div>
 					</div>
 				</div>
@@ -57,7 +76,8 @@
 						<h2>
 							Итог
 						</h2>
-
+						<h4>Количество дней аренды:</h4>
+						<h4>Итоговая сумма:</h4>
 					</div>
 				</div>
 			</div>
@@ -67,5 +87,8 @@
 
 	</div>
 </div>
+<script>
+
+</script>
 
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/footer_template_view.php' ?>

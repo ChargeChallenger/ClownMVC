@@ -12,7 +12,6 @@
 						<? $catalog = new CatalogModel; ?>
 						<? $catalogdata = $catalog->getByID($cartitem['id']) ?>
 						<? $sum += $catalogdata['tariff'] ?>
-
 						<div class="card py-3 px-4 mb-1 hstack align-items-center" id="cart<?= $cartitem['id'] ?>">
 							<div class="col-auto">
 								<?= $i ?>.
