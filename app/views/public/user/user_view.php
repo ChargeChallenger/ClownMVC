@@ -2,7 +2,7 @@
 <div class="headpadding">
 	<div class="row justify-content-center">
 		<div class="col-md-10 col-sm-12">
-			<div class="card py-3 px-4">
+			<div class="card py-3 px-4 mb-2">
 				<div class="row justify-content-between">
 					<div class="col-6">
 						<h1>Привет, <?= $_SESSION['username'] ?>!</h1>
@@ -24,6 +24,22 @@
 
 				</div>
 
+			</div>
+			<? if (isset($_SESSION['change_your_pass_notification'])): ?>
+				<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Вместе с Вашим заказом также создан профиль на этом сайте. Рекомендуется поменять пароль в настройках профиля, чтобы в следующий раз вы смогли зайти на сайт и отследить ваши заказы.</div>
+			<? unset($_SESSION['change_your_pass_notification']);
+			endif; ?>
+			<div class="card py-3 px-4">
+				<h2>Информация о заказах</h2>
+				<ol class="list-group list-group-numbered">
+					<li class="list-group-item d-flex justify-content-between align-items-start">
+						<div class="ms-2 me-auto">
+							<div class="fw-bold">Subheading</div>
+							Cras justo odio
+						</div>
+						<span class="badge bg-primary rounded-pill">14</span>
+					</li>
+				</ol>
 			</div>
 		</div>
 	</div>
