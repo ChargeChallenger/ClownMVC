@@ -18,10 +18,6 @@ class OrderController extends Controller
 
 	function finalize()
 	{
-		var_dump($_SESSION['cart']);
-		var_dump($_POST);
-		die();
-
 		$user = new UserModel;
 
 		if (Auth::check()) {
@@ -66,6 +62,31 @@ class OrderController extends Controller
 		}
 
 		$order = new OrderModel;
+		$orderId = $order->insertRecord(
+			[
+				'client_id' => $userData['id'],
+				'date' => date('Y-m-d H:i:s'),
+				'totalcost' => $totalsum,
+				'status' => 1
+			]
+		);
+
+		foreach ($costumesInCart as $costumeItem) {
+			$order->insertOrderDetail([
+				'id_order' => $orderId,
+				'id_costume' => $costumeItem['cartInfo']['id'],
+				'datestart' => $costumeItem['cartInfo']['datestart'],
+				'dateend' => $costumeItem['cartInfo']['dateend'],
+				'cost' => $costumeItem['costumeInfo']['tariff'] * $daysDifference
+			]);
+		}
+
+		if (!Auth::check()) {
+			Auth::authorize($userData);
+			$_SESSION['change_your_pass_notification'] = 'true';
+		}
+
+		Route::redirect('user');
 	}
 
 	function admin_index()

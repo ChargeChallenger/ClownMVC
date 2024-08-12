@@ -23,4 +23,11 @@ class OrderModel extends Model
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
 	}
+
+	public function insertOrderDetail($data)
+	{
+		$query = "INSERT INTO ordercostumes (idorder, idcostume, datestart, dateend, cost) VALUES ('" . $data['id_order'] . "', '" . $data['id_costume'] . "', '" . $data['datestart'] . "', '" . $data['dateend'] . "', '" . $data['cost'] . "')";
+		$this->DB()->query($query);
+		return $this->DB()->insert_id;
+	}
 }
