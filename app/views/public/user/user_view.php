@@ -31,14 +31,29 @@
 			endif; ?>
 			<div class="card py-3 px-4">
 				<h2>Информация о заказах</h2>
-				<ol class="list-group list-group-numbered">
-					<li class="list-group-item d-flex justify-content-between align-items-start">
-						<div class="ms-2 me-auto">
-							<div class="fw-bold">Subheading</div>
-							Cras justo odio
-						</div>
-						<span class="badge bg-primary rounded-pill">14</span>
-					</li>
+				<ol class="list-group">
+					<? echo '<pre>' ?>
+					<? var_dump($data['orderData']) ?>
+					<? echo '</pre>' ?>
+					<? foreach ($data['orderData'] as $orderItem): ?>
+						<li class="list-group-item d-flex justify-content-between align-items-start">
+							<div class="ms-2 me-auto">
+								<div class="fw-bold"><?= $orderItem['data']['id'] ?></div>
+								<?= $orderItem['data']['date'] ?>
+							</div>
+							<span class="badge bg-primary rounded-pill"><?= $orderItem['data']['status'] ?></span>
+							<span class="badge bg-green rounded-pill"><?= $orderItem['data']['totalcost'] ?></span>
+						</li>
+						<? foreach ($orderItem['detail'] as $detailItem): ?>
+							<li class="list-group-item d-flex justify-content-between align-items-start">
+								<div class="ms-2 me-auto">
+									<div class="fw-bold">Subheading</div>
+									Cras justo odio
+								</div>
+								<span class="badge bg-primary rounded-pill">14</span>
+							</li>
+						<? endforeach; ?>
+					<? endforeach; ?>
 				</ol>
 			</div>
 		</div>

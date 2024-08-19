@@ -12,6 +12,16 @@ class OrderModel extends Model
 		return $this->DB()->query("SELECT * FROM order_list")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getAllByUserID($id)
+	{
+		return $this->DB()->query("SELECT * FROM order_list WHERE id_client = " . $id)->fetch_all(MYSQLI_ASSOC);
+	}
+
+	public function getDetailsByOrderID($id)
+	{
+		return $this->DB()->query("SELECT * FROM ordercostumes WHERE idorder = " . $id)->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getByID($id)
 	{
 		return $this->DB()->query("SELECT * FROM order_list WHERE id = " . $id)->fetch_assoc();

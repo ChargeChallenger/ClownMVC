@@ -2,6 +2,8 @@
 
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/UserModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/UserLevelModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/OrderModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/CatalogModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/core/auth.php";
 
 class UserController extends Controller
@@ -9,7 +11,33 @@ class UserController extends Controller
 	function index()
 	{
 		if (Auth::check()) {
-			$this->view->generate('public/user/user_view.php');
+			$order = new OrderModel;
+			$catalog = new CatalogModel;
+
+			$orderData = $order->getAllByUserID($_SESSION['userid']);
+
+			$mergedOrderData = array();
+			foreach ($orderData as $orderItem) {
+				$orderDetails = $order->getDetailsByOrderID($orderItem['id']);
+
+				$mergedDetails = array();
+				foreach ($orderDetails as $detailItem) {
+					array_push($mergedDetails, [
+						'linkedInfo' => $detailItem,
+						'costumeInfo' => $catalog->getByID($detailItem['idcostume'])
+					]);
+				}
+
+				array_push($mergedOrderData, [
+					'data' => $orderItem,
+					'detail' => $mergedDetails
+				]);
+			}
+
+			$data = array();
+			$data['orderData'] = $mergedOrderData;
+
+			$this->view->generate('public/user/user_view.php', $data);
 		} else {
 			Route::redirect('user/login');
 		}
