@@ -40,9 +40,9 @@
 			<div class="card py-3 px-4 mb-2">
 				<h2>Информация о заказах</h2>
 				<ol class="list-group">
-					<? echo '<pre>' ?>
+					<!-- <? echo '<pre>' ?>
 					<? var_dump($data['orderData']) ?>
-					<? echo '</pre>' ?>
+					<? echo '</pre>' ?> -->
 					<? foreach ($data['orderData'] as $orderItem): ?>
 						<li class="list-group-item d-flex justify-content-between align-items-start">
 							<div class="ms-2 me-auto">
