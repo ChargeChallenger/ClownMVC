@@ -29,7 +29,15 @@
 				<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Вместе с Вашим заказом также создан профиль на этом сайте. Рекомендуется поменять пароль в настройках профиля, чтобы в следующий раз вы смогли зайти на сайт и отследить ваши заказы.</div>
 			<? unset($_SESSION['change_your_pass_notification']);
 			endif; ?>
-			<div class="card py-3 px-4">
+			<? if (isset($_SESSION['differentpasswords'])): ?>
+				<div class="my-3 p-1 border border-3 rounded centered border-danger bg-danger p-2 text-white bg-opacity-75">Пароль не был изменен, так как второй пароль не соответствовал первому.</div>
+			<? unset($_SESSION['differentpasswords']);
+			endif; ?>
+			<? if (isset($_SESSION['infoupdated'])): ?>
+				<div class="my-3 p-1 border border-3 rounded centered border-success bg-success p-2 text-white bg-opacity-75">Данные успешно изменены</div>
+			<? unset($_SESSION['infoupdated']);
+			endif; ?>
+			<div class="card py-3 px-4 mb-2">
 				<h2>Информация о заказах</h2>
 				<ol class="list-group">
 					<? echo '<pre>' ?>
@@ -55,6 +63,47 @@
 						<? endforeach; ?>
 					<? endforeach; ?>
 				</ol>
+			</div>
+			<div class="card py-3 px-4">
+				<h2>Информация о пользователе </h2>
+				<div class="row">
+					<div class="col">
+						<h4>Изменить личную информацию</h4>
+						<form action="/user/user_info_update/" method="post">
+							<div class="mb-3">
+								<label for="exampleInputEmail1" class="form-label">Имя</label>
+								<input type="text" name="username" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" value="<?= $data['userData']['name'] ?>">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputEmail1" class="form-label">Фамилия</label>
+								<input type="text" name="surname" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" value="<?= $data['userData']['surname'] ?>">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputEmail1" class="form-label">Почта</label>
+								<input type="email" name="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" value="<?= $data['userData']['email'] ?>">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputEmail1" class="form-label">Номер телефона</label>
+								<input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" value="<?= $data['userData']['number'] ?>">
+							</div>
+							<button type="submit" name="phone" class="btn btn-success">Сохранить</button>
+						</form>
+					</div>
+					<div class="col">
+						<h4>Изменить пароль</h4>
+						<form action="/user/user_password_update/" method="post">
+							<div class="mb-3">
+								<label for="exampleInputEmail1" class="form-label">Пароль</label>
+								<input type="password" name="password" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+							</div>
+							<div class="mb-3">
+								<label for="exampleInputPassword1" class="form-label">Повторите пароль</label>
+								<input type="password" name="passwordrepeat" class="form-control" id="exampleInputPassword1">
+							</div>
+							<button type="submit" class="btn btn-success">Сохранить</button>
+						</form>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>

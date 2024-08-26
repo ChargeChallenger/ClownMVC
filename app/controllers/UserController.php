@@ -11,6 +11,7 @@ class UserController extends Controller
 	function index()
 	{
 		if (Auth::check()) {
+			$user = new UserModel;
 			$order = new OrderModel;
 			$catalog = new CatalogModel;
 
@@ -36,6 +37,7 @@ class UserController extends Controller
 
 			$data = array();
 			$data['orderData'] = $mergedOrderData;
+			$data['userData'] = $user->getByID($_SESSION['userid']);
 
 			$this->view->generate('public/user/user_view.php', $data);
 		} else {
@@ -121,6 +123,71 @@ class UserController extends Controller
 	{
 		Auth::deauthorize();
 		Route::redirect('home');
+	}
+
+	function user_info_update()
+	{
+		if (Auth::check()) {
+			$user = new UserModel;
+			$userData = $user->getByID($_SESSION['userid']);
+			$userNewData = [];
+
+			if (!empty($_POST['username'])) {
+				$userNewData['name'] = $_POST['username'];
+			} else {
+				$userNewData['name'] = $userData['name'];
+			}
+
+			if (!empty($_POST['surname'])) {
+				$userNewData['surname'] = $_POST['surname'];
+			} else {
+				$userNewData['surname'] = $userData['surname'];
+			}
+
+			if (!empty($_POST['email'])) {
+				$userNewData['email'] = $_POST['email'];
+			} else {
+				$userNewData['email'] = $userData['email'];
+			}
+
+			if (!empty($_POST['phone'])) {
+				$userNewData['number'] = $_POST['phone'];
+			} else {
+				$userNewData['number'] = $userData['number'];
+			}
+
+			$userNewData['userlevel'] = $userData['userlevel'];
+			$userNewData['password'] = $userData['password'];
+			$userNewData['status'] = $userData['status'];
+
+			$user->updateByID($userData['id'], $userNewData);
+
+			$_SESSION['infoupdated'] = true;
+
+			Route::redirect('user');
+		} else {
+			Route::redirect('user/login');
+		}
+	}
+
+	function user_password_update()
+	{
+		if (Auth::check()) {
+			$user = new UserModel;
+
+			if (strip_tags($_POST['password']) != strip_tags($_POST['passwordrepeat'])) {
+				$_SESSION['differentpasswords'] = true;
+				Route::redirect('user/login');
+			}
+
+			$password = md5(strip_tags($_POST['name']));
+
+			$user->updatePasswordByID($_SESSION['user_id'], $password);
+
+			Route::redirect('user');
+		} else {
+			Route::redirect('user/login');
+		}
 	}
 
 	function admin_index()

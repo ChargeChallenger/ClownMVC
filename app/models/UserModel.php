@@ -33,4 +33,16 @@ class UserModel extends Model
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
 	}
+
+	public function updateByID($id, $data)
+	{
+		$query = "UPDATE user SET name = '" . $data['name'] . "', surname = '" . $data['surname'] . "', email = '" . $data['email'] . "', number = '" . $data['number'] . "', userlevel = '" . $data['userlevel'] . "', password = '" . $data['password'] . "', status = '" . $data['status'] . "' WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
+
+	public function updatePasswordByID($id, $password)
+	{
+		$query = "UPDATE user SET password = '" . $password . "' WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
 }
