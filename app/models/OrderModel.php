@@ -40,4 +40,10 @@ class OrderModel extends Model
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
 	}
+
+	public function checkByParentUserID($id)
+	{
+		$result = $this->DB()->query("SELECT exists(select * from order_list where id_client =" . $id . ") as res")->fetch_assoc();
+		return $result['res'];
+	}
 }

@@ -45,4 +45,10 @@ class UserModel extends Model
 		$query = "UPDATE user SET password = '" . $password . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
+
+	public function deleteByID($id)
+	{
+		$query = "DELETE FROM user WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
 }

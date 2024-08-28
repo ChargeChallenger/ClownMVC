@@ -184,6 +184,7 @@ class UserController extends Controller
 
 			$user->updatePasswordByID($_SESSION['user_id'], $password);
 
+			$_SESSION['newpassword'] = true;
 			Route::redirect('user');
 		} else {
 			Route::redirect('user/login');
@@ -205,5 +206,83 @@ class UserController extends Controller
 		$data['users'] = $users->getAll();
 		$data['userlevel'] = $userlevel->getAll();
 		$this->view->generate("admin/user/admin_user_view.php", $data);
+	}
+
+	function admin_add()
+	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
+		if (!empty($_POST['email'])) {
+			$data['name'] = $_POST['name'];
+			$data['surname'] = $_POST['surname'];
+			$data['email'] = $_POST['email'];
+			$data['number'] = $_POST['phone'];
+			$data['userlevel'] = $_POST['userlevel'];
+			$data['password'] = md5(strip_tags($_POST['password']));
+			if (!empty($_POST['status'])) {
+				$data['status'] = 1;
+			} else {
+				$data['status'] = 0;
+			}
+			$user = new UserModel;
+			$user->insertRecord($data);
+			Route::redirect('admin/user');
+		} else {
+			$userlevel = new UserLevelModel;
+			$data['userlevel'] = $userlevel->getAll();
+			$this->view->generate("admin/user/admin_user_add_view.php", $data);
+		}
+	}
+
+	function admin_edit()
+	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
+		if (!empty($_POST['edit'])) {
+		} else {
+			$id = $_GET['id'];
+			$user = new UserModel;
+			$userlevel = new UserLevelModel;
+			$data['userlevel'] = $userlevel->getAll();
+			$data['user'] = $user->getByID($id);
+			$this->view->generate("admin/user/admin_user_edit_view.php", $data);
+		}
+	}
+
+	function admin_delete()
+	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
+		if (!empty($_POST['delete'])) {
+			$user = new UserModel;
+			$user->deleteByID($_POST['id']);
+			Route::redirect('admin/user');
+		} else if (!empty($_GET['id'])) {
+			$user = new UserModel;
+			$order = new OrderModel;
+			$data['theme'] = $user->getByID($_GET['id']);
+			$data['check'] = $order->checkByParentUserID($_GET['id']);
+			$this->view->generate('admin/user/admin_user_delete_view.php', $data);
+		} else {
+			Route::redirect('admin/user');
+		}
 	}
 }

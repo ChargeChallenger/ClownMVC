@@ -37,6 +37,10 @@
 				<div class="my-3 p-1 border border-3 rounded centered border-success bg-success p-2 text-white bg-opacity-75">Данные успешно изменены</div>
 			<? unset($_SESSION['infoupdated']);
 			endif; ?>
+			<? if (isset($_SESSION['newpassword'])): ?>
+				<div class="my-3 p-1 border border-3 rounded centered border-success bg-success p-2 text-white bg-opacity-75">Пароль успешно обновлен</div>
+			<? unset($_SESSION['newpassword']);
+			endif; ?>
 			<div class="card py-3 px-4 mb-2">
 				<h2>Информация о заказах</h2>
 				<ol class="list-group">

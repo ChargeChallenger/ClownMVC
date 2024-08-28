@@ -3,7 +3,7 @@
 <div class="container">
 	<div class="col mt-3">
 		<h1 class="me-2">Список пользователей</h1>
-		<button type="button my-4" class="btn btn-success">Добавить пользователя</button>
+		<a type="button my-4" class="btn btn-success" href="/admin/user/add">Добавить пользователя</a>
 	</div>
 	<table class="table table-striped">
 		<thead>
@@ -29,8 +29,8 @@
 						<? } ?>
 					</td>
 					<td>
-						<button type="button" class="btn btn-warning btn-sm">Изменить</button>
-						<button type="button" class="btn btn-danger btn-sm">Удалить</button>
+						<a type="button" class="btn btn-warning btn-sm" href="/admin/user/edit/?id=<?= $user['id'] ?>">Изменить</a>
+						<a type="button" class="btn btn-danger btn-sm" href="/admin/user/delete/?id=<?= $user['id'] ?>">Удалить</a>
 					</td>
 				</tr>
 			<? } ?>
