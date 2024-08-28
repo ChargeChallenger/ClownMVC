@@ -99,6 +99,8 @@ class OrderController extends Controller
 			Route::redirect('user');
 		}
 
-		$this->view->generate('admin/order/admin_order_view.php');
+		$order = new OrderModel;
+		$data['orders'] = $order->getAll();
+		$this->view->generate('admin/order/admin_order_view.php', $data);
 	}
 }
