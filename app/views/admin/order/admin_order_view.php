@@ -9,9 +9,10 @@
 		<thead>
 			<tr>
 				<th scope="col">ID</th>
-				<th scope="col">Имя и Фамилия</th>
-				<th scope="col">Номер телефона</th>
-				<th scope="col">Доступ</th>
+				<th scope="col">Клиент</th>
+				<th scope="col">Дата создания</th>
+				<th scope="col">Сумма</th>
+				<th scope="col">Статус</th>
 				<th scope="col">Действия</th>
 			</tr>
 		</thead>
@@ -19,6 +20,7 @@
 
 			<tr>
 				<th scope="row">1</th>
+				<td>1</td>
 				<td>1</td>
 				<td>1</td>
 				<td>
