@@ -12,6 +12,11 @@ class OrderModel extends Model
 		return $this->DB()->query("SELECT * FROM order_list")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function getAllNewest()
+	{
+		return $this->DB()->query("SELECT * FROM order_list ORDER BY date DESC")->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getAllByUserID($id)
 	{
 		return $this->DB()->query("SELECT * FROM order_list WHERE id_client = " . $id)->fetch_all(MYSQLI_ASSOC);

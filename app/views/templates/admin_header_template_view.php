@@ -4,7 +4,69 @@
 <head>
 	<meta charset="utf-8">
 	<title>Админ-панель</title>
-	<link rel="stylesheet" href="\css\bootstrap.css">
+	<link rel="stylecheet" type="text/css" href="/css/adminmain.css">
+	<link rel="stylesheet" type="text/css" href="/css/bootstrap.css">
+	<style>
+		.badge-light-blue {
+			background-color: #add8e6;
+			color: #000;
+		}
+
+		.badge-orange {
+			background-color: #ffa500;
+			color: #fff;
+		}
+
+		.badge-teal {
+			background-color: #008080;
+			color: #fff;
+		}
+
+		.badge-yellow {
+			background-color: #ffff00;
+			color: #000;
+		}
+
+		.badge-blue {
+			background-color: #0000ff;
+			color: #fff;
+		}
+
+		.badge-purple {
+			background-color: #800080;
+			color: #fff;
+		}
+
+		.badge-gray {
+			background-color: #808080;
+			color: #fff;
+		}
+
+		.badge-turquoise {
+			background-color: #40e0d0;
+			color: #000;
+		}
+
+		.badge-green {
+			background-color: #008000;
+			color: #fff;
+		}
+
+		.badge-red {
+			background-color: #ff0000;
+			color: #fff;
+		}
+
+		.badge-brown {
+			background-color: #a52a2a;
+			color: #fff;
+		}
+
+		.badge-crimson {
+			background-color: #dc143c;
+			color: #fff;
+		}
+	</style>
 </head>
 
 <body>

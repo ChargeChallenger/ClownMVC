@@ -20,11 +20,11 @@
 			<? foreach ($data['orders'] as $orderItem): ?>
 				<tr>
 					<th scope="row"><?= $orderItem['id'] ?></th>
-					<td><?= $orderItem['id_client'] ?></td>
+					<td><?= $orderItem['fullusername'] ?></td>
 					<td><?= $orderItem['date'] ?></td>
-					<td><?= $orderItem['totalcost'] ?></td>
+					<td><?= $orderItem['totalcost'] ?> ₽</td>
 					<td>
-						<?= $orderItem['status'] ?>
+						<span class="badge <?= $orderItem['badgeClass'] ?>"><?= $orderItem['statusName'] ?></span>
 					</td>
 					<td>
 						<a type="button" class="btn btn-warning btn-sm" href="/admin/order/edit">Изменить</a>

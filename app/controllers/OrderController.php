@@ -4,6 +4,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/app/core/auth.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/CatalogModel.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/UserModel.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/OrderModel.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/app/models/OrderStatusModel.php';
 
 class OrderController extends Controller
 {
@@ -100,7 +101,45 @@ class OrderController extends Controller
 		}
 
 		$order = new OrderModel;
-		$data['orders'] = $order->getAll();
+		$user = new UserModel;
+		$orderstatus = new OrderStatusModel;
+		$data['orderstatus'] = $orderstatus->getAll();
+		$data['orders'] = $order->getAllNewest();
+
+		foreach ($data['orders'] as &$orderItem) {
+			$userData = $user->getByID($orderItem['id_client']);
+			if (!is_null($userData)) {
+				$orderItem['fullusername'] = $userData['name'] . ' ' . $userData['surname'];
+			} else {
+				$orderItem['fullusername'] = 'Не найден';
+			}
+
+			$orderItem['statusName'] = 'Не задан';
+			$orderItem['badgeClass'] = '';
+
+			foreach ($data['orderstatus'] as $statusItem) {
+				if ($statusItem['id'] == $orderItem['status']) {
+					$orderItem['statusName'] = $statusItem['displayname'];
+					$orderItem['badgeClass'] = $statusItem['badgeclass'];
+				}
+			}
+		}
+
 		$this->view->generate('admin/order/admin_order_view.php', $data);
+	}
+
+	function admin_add()
+	{
+		Route::redirect('admin/order');
+	}
+
+	function admin_edit()
+	{
+		Route::redirect('admin/order');
+	}
+
+	function admin_delete()
+	{
+		Route::redirect('admin/order');
 	}
 }
