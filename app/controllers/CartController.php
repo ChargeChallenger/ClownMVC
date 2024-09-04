@@ -71,6 +71,17 @@ class CartController extends Controller
 		echo json_encode($result);
 	}
 
+	function clearfromserver()
+	{
+		if (isset($_SESSION['cart'])) {
+			unset($_SESSION['cart']);
+			$result['type'] = 'success';
+			$result['desciption'] = 'cart cleared';
+		}
+
+		Route::redirect('user');
+	}
+
 	function removebyid()
 	{
 		$result = [

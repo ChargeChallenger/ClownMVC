@@ -19,7 +19,7 @@
 			<? foreach ($data['orders'] as $orderItem): ?>
 				<tr>
 					<th scope="row"><?= $orderItem['id'] ?></th>
-					<td><?= $orderItem['fullusername'] ?></td>
+					<td><a href="/admin/user/edit/?id=<?= $orderItem['id_client'] ?>"><?= $orderItem['fullusername'] ?></a></td>
 					<td><?= $orderItem['date'] ?></td>
 					<td><?= $orderItem['totalcost'] ?> ₽</td>
 					<td>

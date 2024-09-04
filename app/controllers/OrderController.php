@@ -65,7 +65,7 @@ class OrderController extends Controller
 		$order = new OrderModel;
 		$orderId = $order->insertRecord(
 			[
-				'client_id' => $userData['id'],
+				'id_client' => $userData['id'],
 				'date' => date('Y-m-d H:i:s'),
 				'totalcost' => $totalsum,
 				'status' => 1
@@ -87,7 +87,7 @@ class OrderController extends Controller
 			$_SESSION['change_your_pass_notification'] = 'true';
 		}
 
-		Route::redirect('user');
+		Route::redirect('cart/clearfromserver');
 	}
 
 	function admin_index()
