@@ -26,9 +26,9 @@
 						<span class="badge <?= $orderItem['badgeClass'] ?>"><?= $orderItem['statusName'] ?></span>
 					</td>
 					<td>
-						<a type="button" class="btn btn-success btn-sm" href="/admin/order/detail">Подробности</a>
-						<a type="button" class="btn btn-warning btn-sm" href="/admin/order/edit">Изменить статус</a>
-						<a type="button" class="btn btn-danger btn-sm" href="/admin/order/delete">Удалить</a>
+						<a type="button" class="btn btn-success btn-sm" href="/admin/order/detail/?id=<?= $orderItem['id'] ?>">Подробности</a>
+						<a type="button" class="btn btn-warning btn-sm" href="/admin/order/edit/?id=<?= $orderItem['id'] ?>">Изменить статус</a>
+						<a type="button" class="btn btn-danger btn-sm" href="/admin/order/delete/?id=<?= $orderItem['id'] ?>">Удалить</a>
 					</td>
 				</tr>
 

@@ -128,6 +128,37 @@ class OrderController extends Controller
 		$this->view->generate('admin/order/admin_order_view.php', $data);
 	}
 
+	function admin_detail()
+	{
+		if (isset($_GET['id'])) {
+			$order = new OrderModel;
+			$catalog = new CatalogModel;
+			$data['order'] = $order->getByID($_GET['id']);
+			$dateTime = new DateTime($data['order']['date']);
+			$data['order']['date'] = $dateTime->format('d.m.Y');
+			$detail = $order->getDetailsByOrderID($_GET['id']);
+			$data['detail'] = [];
+			foreach ($detail as $detailItem) {
+
+				$dateStartString = $detailItem['datestart'];
+				$dateTime = new DateTime($dateStartString);
+				$detailItem['datestart'] = $dateTime->format('d.m.Y');
+
+				$dateEndString = $$detailItem['dateend'];
+				$dateTime = new DateTime($dateEndString);
+				$detailItem['dateend'] = $dateTime->format('d.m.Y');
+
+				$data['detail'][] = [
+					'orderinfo' => $detailItem,
+					'costumeinfo' => $catalog->getByID($detailItem['idcostume'])
+				];
+			}
+			$this->view->generate('admin/order/admin_order_detail_view.php', $data);
+		} else {
+			Route::redirect('admin/order');
+		}
+	}
+
 	function admin_edit()
 	{
 		Route::redirect('admin/order');
