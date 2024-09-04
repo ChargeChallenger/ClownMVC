@@ -1,0 +1,25 @@
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/admin_header_template_view.php' ?>
+
+<div class="container">
+	<div class="col-6 mt-3">
+		<h1 class="me-2">Удаление заказа</h1>
+		<div class="card mt-3">
+			<div class="card-body">
+				<form action="/admin/order/delete" method="post">
+					<input type="hidden" name="delete" value="delete">
+					<input type="hidden" name="id" value="<?= $_GET['id'] ?>">
+					<div class="mb-3">
+						<label for="nameInput" class="form-label">Вы уверены, что хотите удалить заказ? Указанный заказ исчезнет у пользователя, который его оставил.</label>
+					</div>
+					<button type="submit" class="btn btn-danger">Удалить</button>
+					<a class="btn btn-primary" href="/admin/size">Вернуться на список тематик</a>
+				</form>
+			</div>
+		</div>
+	</div>
+
+
+</div>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/app/views/templates/admin_footer_template_view.php' ?>

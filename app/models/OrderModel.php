@@ -51,4 +51,16 @@ class OrderModel extends Model
 		$result = $this->DB()->query("SELECT exists(select * from order_list where id_client =" . $id . ") as res")->fetch_assoc();
 		return $result['res'];
 	}
+
+	public function updateStatus($id_order, $id_status)
+	{
+		$query = "UPDATE order_list SET status = '" . $id_status . "' WHERE id = " . $id_order;
+		$this->DB()->query($query);
+	}
+
+	public function deleteByID($id)
+	{
+		$query = "DELETE FROM order_list WHERE id = " . $id;
+		$this->DB()->query($query);
+	}
 }

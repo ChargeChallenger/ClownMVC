@@ -161,11 +161,29 @@ class OrderController extends Controller
 
 	function admin_edit()
 	{
-		Route::redirect('admin/order');
+		if (isset($_POST['edit'])) {
+			$order = new OrderModel;
+			$order->updateStatus($_POST['id'], $_POST['status']);
+			Route::redirect('admin/order');
+		} else if (isset($_GET['id'])) {
+			$orderstatus = new OrderStatusModel;
+			$data['status'] = $orderstatus->getAll();
+			$this->view->generate('admin/order/admin_order_edit_view.php', $data);
+		} else {
+			Route::redirect('admin/order');
+		}
 	}
 
 	function admin_delete()
 	{
-		Route::redirect('admin/order');
+		if (isset($_POST['delete'])) {
+			$order = new OrderModel;
+			$order->deleteByID($_POST['id']);
+			Route::redirect('admin/order');
+		} else if (isset($_GET['id'])) {
+			$this->view->generate('admin/order/admin_order_delete_view.php');
+		} else {
+			Route::redirect('admin/order');
+		}
 	}
 }
