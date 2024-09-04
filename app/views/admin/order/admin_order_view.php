@@ -3,7 +3,6 @@
 <div class="container">
 	<div class="col mt-3">
 		<h1 class="me-2">Список заказов</h1>
-		<a type="button my-4" class="btn btn-success" href="/admin/order/add">Добавить заказ</a>
 	</div>
 	<table class="table table-striped">
 		<thead>
@@ -27,7 +26,8 @@
 						<span class="badge <?= $orderItem['badgeClass'] ?>"><?= $orderItem['statusName'] ?></span>
 					</td>
 					<td>
-						<a type="button" class="btn btn-warning btn-sm" href="/admin/order/edit">Изменить</a>
+						<a type="button" class="btn btn-success btn-sm" href="/admin/order/detail">Подробности</a>
+						<a type="button" class="btn btn-warning btn-sm" href="/admin/order/edit">Изменить статус</a>
 						<a type="button" class="btn btn-danger btn-sm" href="/admin/order/delete">Удалить</a>
 					</td>
 				</tr>

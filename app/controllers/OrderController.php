@@ -128,11 +128,6 @@ class OrderController extends Controller
 		$this->view->generate('admin/order/admin_order_view.php', $data);
 	}
 
-	function admin_add()
-	{
-		Route::redirect('admin/order');
-	}
-
 	function admin_edit()
 	{
 		Route::redirect('admin/order');
