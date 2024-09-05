@@ -1,9 +1,7 @@
 <div id="footer" class="mt-5">
 	<div class="container">
 		<div class="row-12 centered">
-			<a href="#">link</a>
-			<a href="#">link</a>
-			<a href="#">link</a>
+			ClownMVC 2024
 		</div>
 	</div>
 </div>
@@ -39,6 +37,28 @@
 			} else {
 				console.error("Something happened with XHR query. Try again.")
 			}
+		}
+	}
+
+	function updateResultSum() {
+		const dateStart = document.getElementById('dateStart').value;
+		const dateEnd = document.getElementById('dateEnd').value;
+
+		if (dateStart && dateEnd) {
+			const startDate = new Date(dateStart);
+			const endDate = new Date(dateEnd);
+			const diffTime = Math.abs(endDate - startDate);
+			const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+			const tariffInputs = document.querySelectorAll('.tariff');
+			let totalTariff = 0;
+			tariffInputs.forEach(input => {
+				totalTariff += parseFloat(input.value);
+			});
+
+			const result = totalTariff * diffDays;
+			document.getElementById('resultDays').innerText = `${diffDays} дней`;
+			document.getElementById('resultSum').innerText = `${result} ₽`;
 		}
 	}
 </script>

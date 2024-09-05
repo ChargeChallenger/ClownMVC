@@ -20,7 +20,7 @@
 								<?= $catalogdata['name'] ?>
 							</div>
 							<div class="col-auto mx-3">
-								Стоимость: <?= $catalogdata['tariff'] ?>
+								Стоимость: <?= $catalogdata['tariff'] ?> ₽
 							</div>
 							<div class="col-auto">
 								<button type="button" class="btn btn-danger" onclick="removeFromCart(<?= $cartitem['id'] ?>)">Удалить</button>
@@ -32,7 +32,7 @@
 				<div class="col-4">
 					<div class="card py-3 px-4">
 						<h3>
-							Суммарная стоимость: <?= $sum ?>
+							Суммарная стоимость: <?= $sum ?> ₽
 						</h3>
 						<a href="/order/" class="btn btn-success">Перейти к оформлению</a>
 					</div>

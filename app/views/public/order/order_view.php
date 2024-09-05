@@ -46,6 +46,7 @@
 									<div class="ms-2 me-auto">
 										<div class="fw-bold"><?= $catalogdata['name'] ?></div>
 									</div>
+									<input type="hidden" class="tariff" value=<?= $catalogdata['tariff'] ?>>
 									<span class="badge bg-success rounded-pill"><?= $catalogdata['tariff'] ?> ₽</span>
 								</li>
 							<? endforeach; ?>
@@ -63,11 +64,11 @@
 						</div>
 						<div class="mb-3">
 							<label for="exampleInputPassword1" class="form-label">Дата начала аренды</label>
-							<input type="date" name="dateStart" class="form-control" id="exampleInputPassword1">
+							<input type="date" id="dateStart" name="dateStart" class="form-control" id="exampleInputPassword1" onchange="updateResultSum()">
 						</div>
 						<div class="mb-3">
 							<label for="exampleInputPassword1" class="form-label">Дата окончания аренды</label>
-							<input type="date" name="dateEnd" class="form-control" id="exampleInputPassword1">
+							<input type="date" id="dateEnd" name="dateEnd" class="form-control" id="exampleInputPassword1" onchange="updateResultSum()">
 						</div>
 					</div>
 				</div>
@@ -76,8 +77,8 @@
 						<h2>
 							Итог
 						</h2>
-						<h4>Количество дней аренды:</h4>
-						<h4>Итоговая сумма:</h4>
+						<h4>Количество дней аренды: <span class="badge bg-primary rounded-pill" id="resultDays">Выберите даты</span></h4>
+						<h4>Итоговая сумма: <span class="badge bg-success rounded-pill" id="resultSum">Выберите даты</span></h4>
 					</div>
 				</div>
 			</div>
