@@ -3,6 +3,7 @@
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/UserModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/UserLevelModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/OrderModel.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/OrderStatusModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/models/CatalogModel.php";
 require_once $_SERVER['DOCUMENT_ROOT'] . "/app/core/auth.php";
 
@@ -13,9 +14,15 @@ class UserController extends Controller
 		if (Auth::check()) {
 			$user = new UserModel;
 			$order = new OrderModel;
+			$orderstatus = new OrderStatusModel;
 			$catalog = new CatalogModel;
 
 			$orderData = $order->getAllByUserID($_SESSION['userid']);
+
+			foreach ($orderData as &$orderItem) {
+				$dateTime = new DateTime($orderItem['date']);
+				$orderItem['date'] = $dateTime->format('h:m d.m.Y');
+			}
 
 			$mergedOrderData = array();
 			foreach ($orderData as $orderItem) {
@@ -23,6 +30,15 @@ class UserController extends Controller
 
 				$mergedDetails = array();
 				foreach ($orderDetails as $detailItem) {
+
+					$dateStartString = $detailItem['datestart'];
+					$dateTime = new DateTime($dateStartString);
+					$detailItem['datestart'] = $dateTime->format('d.m.Y');
+
+					$dateEndString = $$detailItem['dateend'];
+					$dateTime = new DateTime($dateEndString);
+					$detailItem['dateend'] = $dateTime->format('d.m.Y');
+
 					array_push($mergedDetails, [
 						'linkedInfo' => $detailItem,
 						'costumeInfo' => $catalog->getByID($detailItem['idcostume'])
@@ -37,6 +53,7 @@ class UserController extends Controller
 
 			$data = array();
 			$data['orderData'] = $mergedOrderData;
+			$data['orderStatus'] = $orderstatus->getAll();
 			$data['userData'] = $user->getByID($_SESSION['userid']);
 
 			$this->view->generate('public/user/user_view.php', $data);

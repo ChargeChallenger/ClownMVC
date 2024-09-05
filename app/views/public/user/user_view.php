@@ -42,7 +42,7 @@
 			<? unset($_SESSION['newpassword']);
 			endif; ?>
 			<div class="card py-3 px-4 mb-2">
-				<h2>Информация о заказах</h2>
+				<h2 class="mb-3">Информация о заказах</h2>
 				<ol class="list-group">
 					<!-- <? echo '<pre>' ?>
 					<? var_dump($data['orderData']) ?>
@@ -50,21 +50,28 @@
 					<? foreach ($data['orderData'] as $orderItem): ?>
 						<li class="list-group-item d-flex justify-content-between align-items-start">
 							<div class="ms-2 me-auto">
-								<div class="fw-bold"><?= $orderItem['data']['id'] ?></div>
-								<?= $orderItem['data']['date'] ?>
+								<div class="fw-bold">Заказ №<?= $orderItem['data']['id'] ?> от <?= $orderItem['data']['date'] ?></div>
 							</div>
-							<span class="badge bg-primary rounded-pill"><?= $orderItem['data']['status'] ?></span>
-							<span class="badge bg-green rounded-pill"><?= $orderItem['data']['totalcost'] ?></span>
+							<? foreach ($data['orderStatus'] as $status) : ?>
+								<? if ($status['id'] == $orderItem['data']['status']): ?>
+									<span class="badge <?= $status['badgeclass'] ?> rounded-pill mx-1"><?= $status['displayname'] ?></span>
+									<? break; ?>
+								<? endif; ?>
+							<? endforeach; ?>
+							<span class="badge bg-success rounded-pill"><?= $orderItem['data']['totalcost'] ?> ₽</span>
 						</li>
-						<? foreach ($orderItem['detail'] as $detailItem): ?>
+						<? $i = 1;
+						foreach ($orderItem['detail'] as $detailItem): ?>
 							<li class="list-group-item d-flex justify-content-between align-items-start">
 								<div class="ms-2 me-auto">
-									<div class="fw-bold">Subheading</div>
-									Cras justo odio
+									<div class="fw-bold"><?= $i ?>. <a href="/catalog/detail/?id=<?= $detailItem['costumeInfo']['id'] ?>"><?= $detailItem['costumeInfo']['name'] ?></a></div>
+									Аренда с <?= $detailItem['linkedInfo']['datestart'] ?> по <?= $detailItem['linkedInfo']['dateend'] ?>
 								</div>
-								<span class="badge bg-primary rounded-pill">14</span>
+								<span class="badge bg-primary rounded-pill mx-1">Тариф: <?= $detailItem['costumeInfo']['tariff'] ?> ₽</span>
+								<span class="badge bg-success rounded-pill">Итог: <?= $detailItem['linkedInfo']['cost'] ?> ₽</span>
 							</li>
-						<? endforeach; ?>
+						<? $i++;
+						endforeach; ?>
 					<? endforeach; ?>
 				</ol>
 			</div>
