@@ -16,7 +16,7 @@
 			<h1>Новые поступления</h1>
 		</div>
 		<div class="col-2">
-			<a class="btn btn-light " style="width: 100%;" href="#">Посмотреть еще</a>
+			<a class="btn btn-light " style="width: 100%;" href="/catalog">Посмотреть еще</a>
 		</div>
 	</div>
 
@@ -32,7 +32,7 @@
 			<h1>Популярное</h1>
 		</div>
 		<div class="col-2">
-			<a class="btn btn-light " style="width: 100%;" href="#">Посмотреть еще</a>
+			<a class="btn btn-light " style="width: 100%;" href="/catalog">Посмотреть еще</a>
 		</div>
 	</div>
 

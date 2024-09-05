@@ -8,6 +8,7 @@ class ThemeController extends Controller
 {
 	function index()
 	{
+		Route::redirect('catalog');
 		$theme = new ThemeModel;
 		$data['theme'] = $theme->getAllActive();
 		$this->view->generate('public/theme/theme_view.php', $data);

@@ -82,12 +82,12 @@
 					<li class="nav-item">
 						<a class="nav-link" href="/catalog">Каталог</a>
 					</li>
-					<li class="nav-item">
+					<!-- <li class="nav-item">
 						<a class="nav-link" href="/theme">Тематики</a>
-					</li>
-					<li class="nav-item">
+					</li> -->
+					<!-- <li class="nav-item">
 						<a class="nav-link" href="/about">О сайте</a>
-					</li>
+					</li> -->
 				</ul>
 				<form class="d-flex">
 					<!-- <input class="form-control me-2" type="search" placeholder="Поиск по костюмам" aria-label="Search">

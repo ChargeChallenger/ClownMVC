@@ -7,7 +7,7 @@
 				<div class="col-3">
 					<div class="card align-items-center">
 						<div class="card-body ">
-							<h2 class="card-title"><a href="/catalog/"><?= $theme['name'] ?></a></h2>
+							<h2 class="card-title"><a href="/catalog/?theme=<?= $theme['id'] ?>"><?= $theme['name'] ?></a></h2>
 						</div>
 					</div>
 				</div>
