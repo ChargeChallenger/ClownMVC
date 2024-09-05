@@ -19,13 +19,15 @@ class UserController extends Controller
 
 			$orderData = $order->getAllByUserID($_SESSION['userid']);
 
-			foreach ($orderData as &$orderItem) {
+			$formatedOrderData = [];
+			foreach ($orderData as $orderItem) {
 				$dateTime = new DateTime($orderItem['date']);
 				$orderItem['date'] = $dateTime->format('h:m d.m.Y');
+				$formatedOrderData[] = $orderItem;
 			}
 
 			$mergedOrderData = array();
-			foreach ($orderData as $orderItem) {
+			foreach ($formatedOrderData as $orderItem) {
 				$orderDetails = $order->getDetailsByOrderID($orderItem['id']);
 
 				$mergedDetails = array();
@@ -35,7 +37,7 @@ class UserController extends Controller
 					$dateTime = new DateTime($dateStartString);
 					$detailItem['datestart'] = $dateTime->format('d.m.Y');
 
-					$dateEndString = $$detailItem['dateend'];
+					$dateEndString = $detailItem['dateend'];
 					$dateTime = new DateTime($dateEndString);
 					$detailItem['dateend'] = $dateTime->format('d.m.Y');
 
