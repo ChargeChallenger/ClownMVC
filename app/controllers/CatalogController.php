@@ -107,6 +107,8 @@ class CatalogController extends Controller
 			$data['name'] = strip_tags($_POST['name']);
 			$data['desc'] = strip_tags($_POST['desc']);
 
+			var_dump($_FILES);
+
 			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
 				$newfilename = microtime(true) . '.' . end($temp);
@@ -164,8 +166,7 @@ class CatalogController extends Controller
 				$data['imgpath'] = '/images/costumes/' . $newfilename;
 				$path = $_SERVER['DOCUMENT_ROOT'] . $data['imgpath'];
 				move_uploaded_file($_FILES['image']["tmp_name"], $path);
-			} else
-				$data['imgpath'] = 'default';
+			}
 
 			if (!empty($_POST['status'])) {
 				$data['status'] = 1;

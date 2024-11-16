@@ -14,8 +14,6 @@
 					<h3>Категория: <?= $data['category']['categoryname'] ?></h3>
 					<h3>Тематика: <?= $data['theme']['name'] ?></h3>
 					<p><?= $data['catalog']['description'] ?></p>
-					<h3>Доступные размеры:</h3>
-					<p>надо доделать размеры</p>
 					<? if (!$data['isincart']) : ?>
 						<button class="btn btn-success" onclick="addToCart()">Добавить к аренде</button>
 					<? else : ?>
