@@ -19,6 +19,11 @@ class SizeModel extends Model
 
 	public function updateByID($id, $data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "UPDATE sizes SET sizename = '" . $data['sizename'] . "', sizenumberlow = '" . $data['sizenumberlow'] . "', sizenumberhigh = '" . $data['sizenumberhigh'] . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
@@ -31,6 +36,11 @@ class SizeModel extends Model
 
 	public function insertRecord($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO sizes (sizename, sizenumberlow, sizenumberhigh) VALUES ('" . $data['sizename'] . "', '" . $data['sizenumberlow'] . "', '" . $data['sizenumberhigh'] . "')";
 		$this->DB()->query($query);
 	}

@@ -29,6 +29,11 @@ class UserModel extends Model
 
 	public function insertRecord($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO user (name, surname, email, number, userlevel, password, status) VALUES ('" . $data['name'] . "', '" . $data['surname'] . "', '" . $data['email'] . "', '" . $data['number'] . "', '" . $data['userlevel'] . "', '" . $data['password'] . "', '" . $data['status'] . "')";
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
@@ -36,6 +41,11 @@ class UserModel extends Model
 
 	public function updateByID($id, $data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "UPDATE user SET name = '" . $data['name'] . "', surname = '" . $data['surname'] . "', email = '" . $data['email'] . "', number = '" . $data['number'] . "', userlevel = '" . $data['userlevel'] . "', password = '" . $data['password'] . "', status = '" . $data['status'] . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}

@@ -22,4 +22,9 @@ class Model
 	{
 		return static::$db;
 	}
+
+	public function escape($data)
+	{
+		return mysqli_real_escape_string(static::$db, $data);
+	}
 }

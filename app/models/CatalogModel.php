@@ -65,6 +65,11 @@ class CatalogModel extends Model
 
 	public function updateByID($id, $data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "UPDATE costumeitems SET name = '" . $data['name'] . "', description = '" . $data['description'] . "', imgpath = '" . $data['imgpath'] . "', status = '" . $data['status'] . "', tariff = '" . $data['tariff'] . "', categoryid = '" . $data['categoryid'] . "', themeid = '" . $data['themeid'] . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
@@ -83,6 +88,11 @@ class CatalogModel extends Model
 
 	public function insertRecord($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO costumeitems (name, description, imgpath, status, tariff, categoryid, themeid) VALUES ('" . $data['name'] . "', '" . $data['desc'] . "', '" . $data['imgpath'] . "', '" . $data['status'] . "', '" . $data['tariff'] . "' ,'" . $data['categoryid'] . "', '" . $data['themeid'] . "')";
 		$this->DB()->query($query);
 	}

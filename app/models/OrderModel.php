@@ -34,6 +34,11 @@ class OrderModel extends Model
 
 	public function insertRecord($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO order_list (id_client, date, totalcost, status) VALUES ('" . $data['id_client'] . "', '" . $data['date'] . "', '" . $data['totalcost'] . "', '" . $data['status'] . "')";
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
@@ -41,6 +46,11 @@ class OrderModel extends Model
 
 	public function insertOrderDetail($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO ordercostumes (idorder, idcostume, datestart, dateend, cost) VALUES ('" . $data['id_order'] . "', '" . $data['id_costume'] . "', '" . $data['datestart'] . "', '" . $data['dateend'] . "', '" . $data['cost'] . "')";
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;

@@ -24,6 +24,11 @@ class ThemeModel extends Model
 
 	public function updateByID($id, $data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "UPDATE themes SET name = '" . $data['name'] . "', status = '" . $data['status'] . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
@@ -36,6 +41,11 @@ class ThemeModel extends Model
 
 	public function insertRecord($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO themes (name, status) VALUES ('" . $data['name'] . "', '" . $data['status'] . "')";
 		$this->DB()->query($query);
 	}

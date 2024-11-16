@@ -24,6 +24,11 @@ class CategoryModel extends Model
 
 	public function updateByID($id, $data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "UPDATE categories SET categoryname = '" . $data['name'] . "', status = '" . $data['status'] . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
@@ -36,6 +41,11 @@ class CategoryModel extends Model
 
 	public function insertRecord($data)
 	{
+		$escapedData = [];
+		foreach ($data as $name => $val) {
+			$escapedData[$name] = $this->escape($val);
+		}
+		$data = $escapedData;
 		$query = "INSERT INTO categories (categoryname, status) VALUES ('" . $data['name'] . "', '" . $data['status'] . "')";
 		$this->DB()->query($query);
 	}
