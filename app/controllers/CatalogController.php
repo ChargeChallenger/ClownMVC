@@ -109,7 +109,7 @@ class CatalogController extends Controller
 
 			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
-				$newfilename = round(microtime(true)) . '.' . end($temp);
+				$newfilename = microtime(true) . '.' . end($temp);
 				$data['imgpath'] = '/images/costumes/' . $newfilename;
 				$path = $_SERVER['DOCUMENT_ROOT'] . $data['imgpath'];
 				move_uploaded_file($_FILES['image']["tmp_name"], $path);
