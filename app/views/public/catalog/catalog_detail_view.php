@@ -14,6 +14,7 @@
 					<h3>Категория: <?= $data['category']['categoryname'] ?></h3>
 					<h3>Тематика: <?= $data['theme']['name'] ?></h3>
 					<p><?= $data['catalog']['description'] ?></p>
+					<h4 class="mb-3">Стоимость: <?= $data['catalog']['tariff'] ?> руб\сут</h4>
 					<? if (!$data['isincart']) : ?>
 						<button class="btn btn-success" onclick="addToCart()">Добавить к аренде</button>
 					<? else : ?>
