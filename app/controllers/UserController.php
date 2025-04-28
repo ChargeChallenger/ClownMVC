@@ -29,7 +29,6 @@ class UserController extends Controller
 			$mergedOrderData = array();
 			foreach ($formatedOrderData as $orderItem) {
 				$orderDetails = $order->getDetailsByOrderID($orderItem['id']);
-
 				$mergedDetails = array();
 				foreach ($orderDetails as $detailItem) {
 
