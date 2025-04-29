@@ -197,7 +197,7 @@ class UserController extends Controller
 				Route::redirect('user/login');
 			}
 
-			$password = md5(strip_tags($_POST['name']));
+			$password = md5(strip_tags($_POST['password']));
 
 			$user->updatePasswordByID($_SESSION['user_id'], $password);
 
