@@ -68,7 +68,7 @@
 									<? endif; ?>
 									Аренда с <?= $detailItem['linkedInfo']['datestart'] ?> по <?= $detailItem['linkedInfo']['dateend'] ?>
 								</div>
-								<span class="badge bg-primary rounded-pill mx-1">Тариф: <?= $detailItem['costumeInfo']['tariff'] ?: 'Неизвестно' ?><?= $detailItem['costumeInfo']['tariff'] ? ' ₽' : '' ?></span>
+								<span class="badge bg-primary rounded-pill mx-1">Тариф: <?= $detailItem['costumeInfo']['tariff'] ?: 'Неизвестно' ?><?= $detailItem['costumeInfo']['tariff'] ? '₽' : '' ?></span>
 								<span class="badge bg-success rounded-pill">Итог: <?= $detailItem['linkedInfo']['cost'] ?> ₽</span>
 							</li>
 						<? $i++;

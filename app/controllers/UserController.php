@@ -25,7 +25,6 @@ class UserController extends Controller
 				$orderItem['date'] = $dateTime->format('h:m d.m.Y');
 				$formatedOrderData[] = $orderItem;
 			}
-
 			$mergedOrderData = array();
 			foreach ($formatedOrderData as $orderItem) {
 				$orderDetails = $order->getDetailsByOrderID($orderItem['id']);
@@ -69,7 +68,7 @@ class UserController extends Controller
 			$user = new UserModel;
 			$data = $user->getByEMail(strip_tags($_POST['email']));
 			if (!is_null($data)) {
-				if (md5(strip_tags($_POST['password']) == $data['password'])) {
+				if (md5(strip_tags($_POST['password'])) == $data['password']) {
 					Auth::authorize($data);
 					Route::redirect("user");
 				} else {
@@ -123,7 +122,7 @@ class UserController extends Controller
 			$data['email'] = strip_tags($_POST['email']);
 			$data['number'] = strip_tags($_POST['phone']);
 			$data['userlevel'] = 3;
-			$data['password'] = md5(strip_tags($_POST['name']));
+			$data['password'] = md5(strip_tags($_POST['password']));
 			$data['status'] = 1;
 
 			$data['id'] = $user->insertRecord($data);
