@@ -1,7 +1,7 @@
 <div id="footer" class="mt-5">
 	<div class="container">
 		<div class="row-12 centered">
-			ClownMVC 2024
+			ClownMVC 2025
 		</div>
 	</div>
 </div>

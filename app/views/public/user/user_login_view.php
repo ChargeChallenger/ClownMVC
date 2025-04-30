@@ -26,7 +26,7 @@
 					</div>
 					<button type="submit" class="btn btn-success">Войти</button>
 				</form>
-				<p class="mt-4">Если у Вас не аккаунта, то вы можете <a href="/user/registration">зарегистрироваться</a></p>
+				<p class="mt-4">Если у Вас нет аккаунта, то вы можете <a href="/user/registration">зарегистрироваться</a></p>
 			</div>
 		</div>
 	</div>
