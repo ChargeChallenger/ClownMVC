@@ -47,8 +47,15 @@
 		if (dateStart && dateEnd) {
 			const startDate = new Date(dateStart);
 			const endDate = new Date(dateEnd);
+
+			if (startDate > endDate) {
+				document.getElementById('resultDays').innerText = `Некорректная дата!`;
+				document.getElementById('resultSum').innerText = `0 ₽`;
+				return;
+			}
+
 			const diffTime = Math.abs(endDate - startDate);
-			const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+			const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
 
 			const tariffInputs = document.querySelectorAll('.tariff');
 			let totalTariff = 0;
