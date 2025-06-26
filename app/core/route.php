@@ -12,7 +12,7 @@ class Route
 		$isAdmin = 0;
 
 		if (!empty($routes[1])) {
-			if ($routes[1] == "admin") {
+			if (explode('?', $routes[1])[0] == "admin") {
 				$isAdmin += 1;
 				$action = "admin_" . $action;
 			}
