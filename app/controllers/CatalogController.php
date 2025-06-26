@@ -107,8 +107,6 @@ class CatalogController extends Controller
 			$data['name'] = strip_tags($_POST['name']);
 			$data['desc'] = strip_tags($_POST['desc']);
 
-			var_dump($_FILES);
-
 			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
 				$newfilename = microtime(true) . '.' . end($temp);
