@@ -267,11 +267,30 @@ class UserController extends Controller
 			Route::redirect('user');
 		}
 
+		$user = new UserModel;
+		$userlevel = new UserLevelModel;
+
 		if (!empty($_POST['edit'])) {
+			$oldData = $user->getByID($_POST['id']);
+			$data['name'] = $_POST['name'];
+			$data['surname'] = $_POST['surname'];
+			$data['email'] = $_POST['email'];
+			$data['number'] = $_POST['phone'];
+			$data['userlevel'] = $_POST['userlevel'];
+			if (!empty($_POST['password'])) {
+				$data['password'] = md5(strip_tags($_POST['password']));
+			} else {
+				$data['password'] = $oldData['password'];
+			}
+			if (!empty($_POST['status'])) {
+				$data['status'] = 1;
+			} else {
+				$data['status'] = 0;
+			}
+			$user->updateByID($_POST['id'], $data);
+			Route::redirect('admin/user');
 		} else {
 			$id = $_GET['id'];
-			$user = new UserModel;
-			$userlevel = new UserLevelModel;
 			$data['userlevel'] = $userlevel->getAll();
 			$data['user'] = $user->getByID($id);
 			$this->view->generate("admin/user/admin_user_edit_view.php", $data);
