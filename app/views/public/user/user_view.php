@@ -44,9 +44,6 @@
 			<div class="card py-3 px-4 mb-2">
 				<h2 class="mb-3">Информация о заказах</h2>
 				<ol class="list-group">
-					<!-- <? echo '<pre>' ?>
-					<? var_dump($data['orderData']) ?>
-					<? echo '</pre>' ?> -->
 					<? foreach ($data['orderData'] as $orderItem): ?>
 						<li class="list-group-item d-flex justify-content-between align-items-start">
 							<div class="ms-2 me-auto">
@@ -64,10 +61,14 @@
 						foreach ($orderItem['detail'] as $detailItem): ?>
 							<li class="list-group-item d-flex justify-content-between align-items-start">
 								<div class="ms-2 me-auto">
-									<div class="fw-bold"><?= $i ?>. <a href="/catalog/detail/?id=<?= $detailItem['costumeInfo']['id'] ?>"><?= $detailItem['costumeInfo']['name'] ?></a></div>
+									<? if (!empty($detailItem['costumeInfo'])): ?>
+										<div class="fw-bold"><?= $i ?>. <a href="/catalog/detail/?id=<?= $detailItem['costumeInfo']['id'] ?>"><?= $detailItem['costumeInfo']['name'] ?></a></div>
+									<? else: ?>
+										<div class="fw-bold"><?= $i ?>. Данных о костюме больше нет в базе</div>
+									<? endif; ?>
 									Аренда с <?= $detailItem['linkedInfo']['datestart'] ?> по <?= $detailItem['linkedInfo']['dateend'] ?>
 								</div>
-								<span class="badge bg-primary rounded-pill mx-1">Тариф: <?= $detailItem['costumeInfo']['tariff'] ?> ₽</span>
+								<span class="badge bg-primary rounded-pill mx-1">Тариф: <?= $detailItem['costumeInfo']['tariff'] ?: 'Неизвестно' ?><?= $detailItem['costumeInfo']['tariff'] ? '₽' : '' ?></span>
 								<span class="badge bg-success rounded-pill">Итог: <?= $detailItem['linkedInfo']['cost'] ?> ₽</span>
 							</li>
 						<? $i++;

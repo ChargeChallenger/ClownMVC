@@ -2,7 +2,7 @@
 
 class Auth
 {
-	public function authorize($user)
+	public static function authorize($user)
 	{
 		$_SESSION['is_auth'] = true;
 		$_SESSION['userid'] = $user['id'];
@@ -10,7 +10,7 @@ class Auth
 		$_SESSION['userlevel'] = $user['userlevel'];
 	}
 
-	public function deauthorize()
+	public static function deauthorize()
 	{
 		unset($_SESSION['is_auth']);
 		unset($_SESSION['userid']);
@@ -18,7 +18,7 @@ class Auth
 		unset($_SESSION['userlevel']);
 	}
 
-	public function check()
+	public static function check()
 	{
 		if (!empty($_SESSION['is_auth']))
 			return true;
@@ -26,7 +26,7 @@ class Auth
 			return false;
 	}
 
-	public function checkLevel($level)
+	public static function checkLevel($level)
 	{
 		if ($_SESSION['userlevel'] <= $level)
 			return true;
