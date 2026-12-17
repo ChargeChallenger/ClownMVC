@@ -5,6 +5,9 @@
 		<div class="row">
 			<div class="col-6 mt-3">
 				<h1 class="me-2">Добавление костюма</h1>
+				<?php if (!empty($data['error'])) : ?>
+					<div class="alert alert-danger mt-2"><?= htmlspecialchars($data['error']) ?></div>
+				<?php endif; ?>
 				<div class="card mt-3">
 					<div class="card-body">
 						<div class="mb-3">
@@ -21,8 +24,8 @@
 							<input class="form-control" type="file" name="image">
 						</div>
 						<div class="mb-3">
-							<label for="nameInput" class="form-label">Стоимость аренды (на сутки)</label>
-							<input type="name" name="tariff" class="form-control" id="nameInput" required>
+							<label for="tariffInput" class="form-label">Стоимость аренды (на сутки)</label>
+							<input type="number" step="0.01" min="1" max="1000000" name="tariff" class="form-control" id="tariffInput" required>
 						</div>
 						<div class="mb-3">
 							<label for="nameInput" class="form-label">Категория</label>

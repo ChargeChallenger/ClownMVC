@@ -12,6 +12,28 @@ class CatalogModel extends Model
 		return $this->DB()->query("SELECT * FROM costumeitems")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function searchAdmin($q = '', $categoryid = 0, $themeid = 0)
+	{
+		$where = [];
+		$q = trim((string)$q);
+		if ($q !== '') {
+			$escaped = $this->escape($q);
+			$where[] = "(name LIKE '%{$escaped}%' OR description LIKE '%{$escaped}%')";
+		}
+		if ((int)$categoryid > 0) {
+			$where[] = "categoryid = " . (int)$categoryid;
+		}
+		if ((int)$themeid > 0) {
+			$where[] = "themeid = " . (int)$themeid;
+		}
+		$sql = "SELECT * FROM costumeitems";
+		if (!empty($where)) {
+			$sql .= " WHERE " . implode(" AND ", $where);
+		}
+		$sql .= " ORDER BY id ASC";
+		return $this->DB()->query($sql)->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getAllActive()
 	{
 		return $this->DB()->query("SELECT * FROM costumeitems where status = 1")->fetch_all(MYSQLI_ASSOC);

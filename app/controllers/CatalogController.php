@@ -89,9 +89,14 @@ class CatalogController extends Controller
 		$catalog = new CatalogModel;
 		$category = new CategoryModel;
 		$theme = new ThemeModel;
-		$data['catalog'] = $catalog->getAll();
+		$q = trim(strip_tags($_GET['q'] ?? ''));
+		$categoryid = (int)($_GET['categoryid'] ?? 0);
+		$themeid = (int)($_GET['themeid'] ?? 0);
+
+		$data['catalog'] = $catalog->searchAdmin($q, $categoryid, $themeid);
 		$data['category'] = $category->getAll();
 		$data['theme'] = $theme->getAll();
+		$data['filter'] = ['q' => $q, 'categoryid' => $categoryid, 'themeid' => $themeid];
 
 		$this->view->generate('admin/catalog/admin_catalog_view.php', $data);
 	}
@@ -106,12 +111,38 @@ class CatalogController extends Controller
 			Route::redirect('user');
 		}
 
-		if (!empty($_POST['name'])) {
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$name = trim(strip_tags($_POST['name'] ?? ''));
+			$desc = trim(strip_tags($_POST['desc'] ?? ''));
+			$tariffRaw = str_replace(',', '.', trim((string)($_POST['tariff'] ?? '')));
+			$categoryid = (int)($_POST['categoryid'] ?? 0);
+			$themeid = (int)($_POST['themeid'] ?? 0);
 
-			$data['name'] = strip_tags($_POST['name']);
-			$data['description'] = strip_tags($_POST['desc']);
+			$error = '';
+			if ($name === '' || mb_strlen($name) < 2 || mb_strlen($name) > 200) {
+				$error = 'Название костюма должно содержать от 2 до 200 символов.';
+			} elseif (!is_numeric($tariffRaw) || (float)$tariffRaw <= 0 || (float)$tariffRaw > 1000000) {
+				$error = 'Тариф должен быть положительным числом (от 1 до 1 000 000 ₽).';
+			} elseif ($categoryid <= 0 || $themeid <= 0) {
+				$error = 'Выберите корректную категорию и тематику.';
+			}
 
-			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+			if ($error !== '') {
+				$category = new CategoryModel;
+				$theme = new ThemeModel;
+				$size = new SizeModel;
+				$data['category'] = $category->getAll();
+				$data['theme'] = $theme->getAll();
+				$data['size'] = $size->getAll();
+				$data['error'] = $error;
+				$this->view->generate('admin/catalog/admin_catalog_add_view.php', $data);
+				return;
+			}
+
+			$data['name'] = $name;
+			$data['description'] = $desc;
+
+			if (!empty($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
 				$newfilename = microtime(true) . '.' . end($temp);
 				$data['imgpath'] = '/images/costumes/' . $newfilename;
@@ -126,9 +157,9 @@ class CatalogController extends Controller
 				$data['status'] = 0;
 			}
 
-			$data['tariff'] = strip_tags($_POST['tariff']);
-			$data['categoryid'] = $_POST['categoryid'];
-			$data['themeid'] = $_POST['themeid'];
+			$data['tariff'] = (float)$tariffRaw;
+			$data['categoryid'] = $categoryid;
+			$data['themeid'] = $themeid;
 
 			$catalog = new CatalogModel;
 			$catalog->insertRecord($data);

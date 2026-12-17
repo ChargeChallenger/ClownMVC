@@ -3,8 +3,33 @@
 <div class="container">
 	<div class="col mt-3">
 		<h1 class="me-2">Каталог костюмов</h1>
-		<a type="button my-4" class="btn btn-success" href="/admin/catalog/add">Добавить костюм</a>
+		<a type="button" class="btn btn-success my-2" href="/admin/catalog/add">Добавить костюм</a>
 	</div>
+	<form method="get" action="/admin/catalog" class="row g-2 my-3">
+		<div class="col-md-4">
+			<input type="text" name="q" class="form-control" placeholder="Поиск по названию или описанию..." value="<?= htmlspecialchars($data['filter']['q'] ?? '') ?>">
+		</div>
+		<div class="col-md-3">
+			<select name="categoryid" class="form-select">
+				<option value="0">Все категории</option>
+				<?php foreach ($data['category'] as $cat) : ?>
+					<option value="<?= (int)$cat['id'] ?>" <?= ((int)($data['filter']['categoryid'] ?? 0) === (int)$cat['id']) ? 'selected' : '' ?>><?= htmlspecialchars($cat['categoryname']) ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<div class="col-md-3">
+			<select name="themeid" class="form-select">
+				<option value="0">Все тематики</option>
+				<?php foreach ($data['theme'] as $th) : ?>
+					<option value="<?= (int)$th['id'] ?>" <?= ((int)($data['filter']['themeid'] ?? 0) === (int)$th['id']) ? 'selected' : '' ?>><?= htmlspecialchars($th['name']) ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<div class="col-md-2 d-flex gap-1">
+			<button type="submit" class="btn btn-primary w-100">Найти</button>
+			<a href="/admin/catalog" class="btn btn-outline-secondary">Сброс</a>
+		</div>
+	</form>
 	<table class="table table-striped">
 		<thead>
 			<tr>
