@@ -35,6 +35,30 @@
 				<a href="/admin/user" class="btn btn-primary">Перейти</a>
 			</div>
 		</div>
+		<div class="card me-2 mb-2" style="width: 18rem;">
+			<div class="card-body">
+				<h5 class="card-title">Размеры костюмов</h5>
+				<a href="/admin/size" class="btn btn-primary">Перейти</a>
+			</div>
+		</div>
+		<div class="card me-2 mb-2" style="width: 18rem;">
+			<div class="card-body">
+				<h5 class="card-title">Статусы заказов</h5>
+				<a href="/admin/orderstatus" class="btn btn-primary">Перейти</a>
+			</div>
+		</div>
+		<div class="card me-2 mb-2" style="width: 18rem;">
+			<div class="card-body">
+				<h5 class="card-title">Уровни доступа</h5>
+				<a href="/admin/userlevel" class="btn btn-primary">Перейти</a>
+			</div>
+		</div>
+		<div class="card me-2 mb-2 border-success" style="width: 18rem;">
+			<div class="card-body">
+				<h5 class="card-title">Запросы и отчёты</h5>
+				<a href="/admin/report" class="btn btn-success">Перейти</a>
+			</div>
+		</div>
 	</div>
 
 </div>
