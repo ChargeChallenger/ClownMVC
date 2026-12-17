@@ -91,7 +91,7 @@ class CategoryController extends Controller
 			$cat = new CategoryModel;
 			$catalog = new CatalogModel;
 			$data['cat'] = $cat->getByID($_GET['id']);
-			$data['check'] = $catalog->checkByParentThemeID($_GET['id']);
+			$data['check'] = $catalog->checkByParentCategoryID($_GET['id']);
 			$this->view->generate('admin/category/admin_category_delete_view.php', $data);
 		}
 	}
