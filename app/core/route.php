@@ -7,7 +7,8 @@ class Route
 		$controller_name = "Home";
 		$action = "index";
 
-		$routes = explode('/', $_SERVER['REQUEST_URI']);
+		$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+		$routes = explode('/', $path);
 
 		$isAdmin = 0;
 
