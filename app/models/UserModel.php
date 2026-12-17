@@ -12,6 +12,25 @@ class UserModel extends Model
 		return $this->DB()->query("SELECT * FROM user")->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function searchAdmin($q = '', $userlevel = 0)
+	{
+		$where = [];
+		$q = trim((string)$q);
+		if ($q !== '') {
+			$escaped = $this->escape($q);
+			$where[] = "(name LIKE '%{$escaped}%' OR surname LIKE '%{$escaped}%' OR email LIKE '%{$escaped}%' OR number LIKE '%{$escaped}%')";
+		}
+		if ((int)$userlevel > 0) {
+			$where[] = "userlevel = " . (int)$userlevel;
+		}
+		$sql = "SELECT * FROM user";
+		if (!empty($where)) {
+			$sql .= " WHERE " . implode(" AND ", $where);
+		}
+		$sql .= " ORDER BY id ASC";
+		return $this->DB()->query($sql)->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function getByID($id)
 	{
 		$id = (int)$id;

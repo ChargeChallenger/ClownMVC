@@ -76,6 +76,7 @@ class OrderController extends Controller
 			$order->insertOrderDetail([
 				'id_order' => $orderId,
 				'id_costume' => $costumeItem['cartInfo']['id'],
+				'id_size' => !empty($costumeItem['cartInfo']['size']) ? (int)$costumeItem['cartInfo']['size'] : null,
 				'datestart' => $costumeItem['cartInfo']['datestart'],
 				'dateend' => $costumeItem['cartInfo']['dateend'],
 				'cost' => $costumeItem['costumeInfo']['tariff'] * $daysDifference
@@ -104,9 +105,13 @@ class OrderController extends Controller
 		$user = new UserModel;
 		$orderstatus = new OrderStatusModel;
 		$data['orderstatus'] = $orderstatus->getAll();
-		$data['orders'] = $order->getAllNewest();
+		$allOrders = $order->getAllNewest();
 
-		foreach ($data['orders'] as &$orderItem) {
+		$q = trim(strip_tags($_GET['q'] ?? ''));
+		$statusFilter = (int)($_GET['status'] ?? 0);
+		$filteredOrders = [];
+
+		foreach ($allOrders as $orderItem) {
 			$userData = $user->getByID($orderItem['id_client']);
 			if (!is_null($userData)) {
 				$orderItem['fullusername'] = $userData['name'] . ' ' . $userData['surname'];
@@ -123,7 +128,24 @@ class OrderController extends Controller
 					$orderItem['badgeClass'] = $statusItem['badgeclass'];
 				}
 			}
+
+			if ($statusFilter > 0 && (int)$orderItem['status'] !== $statusFilter) {
+				continue;
+			}
+			if ($q !== '') {
+				$qLower = mb_strtolower($q);
+				$matchId = (string)$orderItem['id'] === $q;
+				$matchName = mb_strpos(mb_strtolower($orderItem['fullusername']), $qLower) !== false;
+				if (!$matchId && !$matchName) {
+					continue;
+				}
+			}
+
+			$filteredOrders[] = $orderItem;
 		}
+
+		$data['orders'] = $filteredOrders;
+		$data['filter'] = ['q' => $q, 'status' => $statusFilter];
 
 		$this->view->generate('admin/order/admin_order_view.php', $data);
 	}

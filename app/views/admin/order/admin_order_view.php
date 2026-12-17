@@ -4,6 +4,23 @@
 	<div class="col mt-3">
 		<h1 class="me-2">Список заказов</h1>
 	</div>
+	<form method="get" action="/admin/order" class="row g-2 my-3">
+		<div class="col-md-5">
+			<input type="text" name="q" class="form-control" placeholder="Поиск по ID заказа или ФИО клиента..." value="<?= htmlspecialchars($data['filter']['q'] ?? '') ?>">
+		</div>
+		<div class="col-md-4">
+			<select name="status" class="form-select">
+				<option value="0">Все статусы</option>
+				<?php foreach ($data['orderstatus'] as $st) : ?>
+					<option value="<?= (int)$st['id'] ?>" <?= ((int)($data['filter']['status'] ?? 0) === (int)$st['id']) ? 'selected' : '' ?>><?= htmlspecialchars($st['displayname']) ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<div class="col-md-3 d-flex gap-1">
+			<button type="submit" class="btn btn-primary w-100">Найти</button>
+			<a href="/admin/order" class="btn btn-outline-secondary">Сброс</a>
+		</div>
+	</form>
 	<table class="table table-striped">
 		<thead>
 			<tr>

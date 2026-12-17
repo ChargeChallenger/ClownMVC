@@ -108,15 +108,34 @@ CREATE TABLE IF NOT EXISTS `ordercostumes` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `idorder` INT NOT NULL,
   `idcostume` INT NOT NULL,
+  `idsize` INT DEFAULT NULL,
   `datestart` DATE NOT NULL,
   `dateend` DATE NOT NULL,
   `cost` DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id`),
   KEY `idx_ordercostumes_order` (`idorder`),
   KEY `idx_ordercostumes_costume` (`idcostume`),
+  KEY `idx_ordercostumes_size` (`idsize`),
   CONSTRAINT `fk_ordercostumes_order` FOREIGN KEY (`idorder`) REFERENCES `order_list` (`id`)
     ON UPDATE CASCADE ON DELETE CASCADE,
   CONSTRAINT `fk_ordercostumes_costume` FOREIGN KEY (`idcostume`) REFERENCES `costumeitems` (`id`)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT `fk_ordercostumes_size` FOREIGN KEY (`idsize`) REFERENCES `sizes` (`id`)
+    ON UPDATE CASCADE ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 10. Наличие размеров костюмов (связь многие-ко-многим costumeitems <-> sizes)
+CREATE TABLE IF NOT EXISTS `costume_sizes` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `idcostume` INT NOT NULL,
+  `idsize` INT NOT NULL,
+  `quantity` INT NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_costume_size` (`idcostume`, `idsize`),
+  KEY `idx_cs_size` (`idsize`),
+  CONSTRAINT `fk_cs_costume` FOREIGN KEY (`idcostume`) REFERENCES `costumeitems` (`id`)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT `fk_cs_size` FOREIGN KEY (`idsize`) REFERENCES `sizes` (`id`)
     ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -182,10 +201,20 @@ INSERT INTO `order_list` (`id`, `id_client`, `date`, `totalcost`, `status`) VALU
   (3, 3, '2026-12-10 16:40:00', 2200.00, 2),
   (4, 4, '2026-12-15 11:00:00', 2400.00, 1);
 
-INSERT INTO `ordercostumes` (`id`, `idorder`, `idcostume`, `datestart`, `dateend`, `cost`) VALUES
-  (1, 1, 1, '2026-12-02', '2026-12-04', 3000.00),
-  (2, 2, 2, '2026-12-06', '2026-12-08', 2600.00),
-  (3, 3, 3, '2026-12-12', '2026-12-14', 2200.00),
-  (4, 4, 8, '2026-12-20', '2026-12-21', 2400.00);
+INSERT INTO `ordercostumes` (`id`, `idorder`, `idcostume`, `idsize`, `datestart`, `dateend`, `cost`) VALUES
+  (1, 1, 1, 3, '2026-12-02', '2026-12-04', 3000.00),
+  (2, 2, 2, 2, '2026-12-06', '2026-12-08', 2600.00),
+  (3, 3, 3, 3, '2026-12-12', '2026-12-14', 2200.00),
+  (4, 4, 8, 2, '2026-12-20', '2026-12-21', 2400.00);
+
+INSERT INTO `costume_sizes` (`idcostume`, `idsize`, `quantity`) VALUES
+  (1, 2, 2), (1, 3, 3), (1, 4, 1),
+  (2, 1, 2), (2, 2, 2), (2, 3, 0),
+  (3, 2, 1), (3, 3, 2),
+  (4, 1, 3), (4, 2, 1),
+  (5, 1, 2), (5, 2, 0),
+  (6, 1, 4), (6, 2, 2), (6, 3, 1),
+  (7, 2, 1), (7, 3, 2), (7, 4, 1),
+  (8, 2, 2), (8, 3, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;

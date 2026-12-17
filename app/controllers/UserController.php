@@ -220,8 +220,11 @@ class UserController extends Controller
 
 		$users = new UserModel;
 		$userlevel = new UserLevelModel;
-		$data['users'] = $users->getAll();
+		$q = trim(strip_tags($_GET['q'] ?? ''));
+		$levelFilter = (int)($_GET['userlevel'] ?? 0);
+		$data['users'] = $users->searchAdmin($q, $levelFilter);
 		$data['userlevel'] = $userlevel->getAll();
+		$data['filter'] = ['q' => $q, 'userlevel' => $levelFilter];
 		$this->view->generate("admin/user/admin_user_view.php", $data);
 	}
 

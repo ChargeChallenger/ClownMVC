@@ -10,9 +10,11 @@
 	function addToCart() {
 		const input = document.getElementById('goodid');
 		const id = input.value;
+		const sizeSelect = document.getElementById('sizeid');
+		const sizeParam = sizeSelect ? "&size=" + encodeURIComponent(sizeSelect.value) : "";
 
 		const xhr = new XMLHttpRequest();
-		xhr.open("GET", "/cart/add/?id=" + id, true);
+		xhr.open("GET", "/cart/add/?id=" + id + sizeParam, true);
 		xhr.send();
 		xhr.onload = () => {
 			if (xhr.status === 200) {

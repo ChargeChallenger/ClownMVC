@@ -68,8 +68,10 @@ class CatalogController extends Controller
 				Route::ErrorPage404();
 			}
 			$catalog->updateViewsByID($id);
+			$sizeModel = new SizeModel;
 			$data['category'] = $category->getByID($data['catalog']['categoryid']);
 			$data['theme'] = $theme->getByID($data['catalog']['themeid']);
+			$data['sizes'] = $sizeModel->getByCostumeID($id);
 			$data['isincart'] = $cart->checkInCart($id);
 			$this->view->generate('public/catalog/catalog_detail_view.php', $data);
 		} else
@@ -89,9 +91,16 @@ class CatalogController extends Controller
 		$catalog = new CatalogModel;
 		$category = new CategoryModel;
 		$theme = new ThemeModel;
-		$data['catalog'] = $catalog->getAll();
+		$sizeModel = new SizeModel;
+		$q = trim(strip_tags($_GET['q'] ?? ''));
+		$categoryid = (int)($_GET['categoryid'] ?? 0);
+		$themeid = (int)($_GET['themeid'] ?? 0);
+
+		$data['catalog'] = $catalog->searchAdmin($q, $categoryid, $themeid);
 		$data['category'] = $category->getAll();
 		$data['theme'] = $theme->getAll();
+		$data['costumeSizes'] = $sizeModel->getAllCostumeSizesMap();
+		$data['filter'] = ['q' => $q, 'categoryid' => $categoryid, 'themeid' => $themeid];
 
 		$this->view->generate('admin/catalog/admin_catalog_view.php', $data);
 	}
@@ -106,12 +115,38 @@ class CatalogController extends Controller
 			Route::redirect('user');
 		}
 
-		if (!empty($_POST['name'])) {
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$name = trim(strip_tags($_POST['name'] ?? ''));
+			$desc = trim(strip_tags($_POST['desc'] ?? ''));
+			$tariffRaw = str_replace(',', '.', trim((string)($_POST['tariff'] ?? '')));
+			$categoryid = (int)($_POST['categoryid'] ?? 0);
+			$themeid = (int)($_POST['themeid'] ?? 0);
 
-			$data['name'] = strip_tags($_POST['name']);
-			$data['description'] = strip_tags($_POST['desc']);
+			$error = '';
+			if ($name === '' || mb_strlen($name) < 2 || mb_strlen($name) > 200) {
+				$error = 'Название костюма должно содержать от 2 до 200 символов.';
+			} elseif (!is_numeric($tariffRaw) || (float)$tariffRaw <= 0 || (float)$tariffRaw > 1000000) {
+				$error = 'Тариф должен быть положительным числом (от 1 до 1 000 000 ₽).';
+			} elseif ($categoryid <= 0 || $themeid <= 0) {
+				$error = 'Выберите корректную категорию и тематику.';
+			}
 
-			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+			if ($error !== '') {
+				$category = new CategoryModel;
+				$theme = new ThemeModel;
+				$size = new SizeModel;
+				$data['category'] = $category->getAll();
+				$data['theme'] = $theme->getAll();
+				$data['size'] = $size->getAll();
+				$data['error'] = $error;
+				$this->view->generate('admin/catalog/admin_catalog_add_view.php', $data);
+				return;
+			}
+
+			$data['name'] = $name;
+			$data['description'] = $desc;
+
+			if (!empty($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
 				$newfilename = microtime(true) . '.' . end($temp);
 				$data['imgpath'] = '/images/costumes/' . $newfilename;
@@ -126,12 +161,23 @@ class CatalogController extends Controller
 				$data['status'] = 0;
 			}
 
-			$data['tariff'] = strip_tags($_POST['tariff']);
-			$data['categoryid'] = $_POST['categoryid'];
-			$data['themeid'] = $_POST['themeid'];
+			$data['tariff'] = (float)$tariffRaw;
+			$data['categoryid'] = $categoryid;
+			$data['themeid'] = $themeid;
 
 			$catalog = new CatalogModel;
-			$catalog->insertRecord($data);
+			$newCostumeId = $catalog->insertRecord($data);
+
+			$sizeModel = new SizeModel;
+			$sizeQuantities = [];
+			if (!empty($_POST['size_enabled']) && is_array($_POST['size_enabled'])) {
+				foreach ($_POST['size_enabled'] as $sId => $checked) {
+					$qty = isset($_POST['size_qty'][$sId]) ? (int)$_POST['size_qty'][$sId] : 1;
+					$sizeQuantities[(int)$sId] = max(0, $qty);
+				}
+			}
+			$sizeModel->syncCostumeSizes($newCostumeId, $sizeQuantities);
+
 			Route::redirect('admin/catalog');
 		} else {
 			$category = new CategoryModel;
@@ -181,14 +227,32 @@ class CatalogController extends Controller
 			$data['themeid'] = $_POST['themeid'];
 
 			$catalog->updateByID($_POST['id'], $data);
+
+			$sizeModel = new SizeModel;
+			$sizeQuantities = [];
+			if (!empty($_POST['size_enabled']) && is_array($_POST['size_enabled'])) {
+				foreach ($_POST['size_enabled'] as $sId => $checked) {
+					$qty = isset($_POST['size_qty'][$sId]) ? (int)$_POST['size_qty'][$sId] : 1;
+					$sizeQuantities[(int)$sId] = max(0, $qty);
+				}
+			}
+			$sizeModel->syncCostumeSizes($_POST['id'], $sizeQuantities);
+
 			Route::redirect('admin/catalog');
 		} else if (!empty($_GET['id'])) {
 
 			$category = new CategoryModel();
 			$theme = new ThemeModel();
+			$sizeModel = new SizeModel();
 			$data['catalog'] = $catalog->getByID($_GET['id']);
 			$data['category'] = $category->getAll();
 			$data['theme'] = $theme->getAll();
+			$data['size'] = $sizeModel->getAll();
+			$linkedSizes = $sizeModel->getByCostumeID($_GET['id']);
+			$data['linkedSizes'] = [];
+			foreach ($linkedSizes as $ls) {
+				$data['linkedSizes'][(int)$ls['idsize']] = (int)$ls['quantity'];
+			}
 			$this->view->generate('admin/catalog/admin_catalog_edit_view.php', $data);
 		} else {
 			Route::redirect('admin/catalog');

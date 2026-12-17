@@ -3,8 +3,25 @@
 <div class="container">
 	<div class="col mt-3">
 		<h1 class="me-2">Список пользователей</h1>
-		<a type="button my-4" class="btn btn-success" href="/admin/user/add">Добавить пользователя</a>
+		<a type="button" class="btn btn-success my-2" href="/admin/user/add">Добавить пользователя</a>
 	</div>
+	<form method="get" action="/admin/user" class="row g-2 my-3">
+		<div class="col-md-5">
+			<input type="text" name="q" class="form-control" placeholder="Поиск по имени, фамилии, email или телефону..." value="<?= htmlspecialchars($data['filter']['q'] ?? '') ?>">
+		</div>
+		<div class="col-md-4">
+			<select name="userlevel" class="form-select">
+				<option value="0">Все уровни доступа</option>
+				<?php foreach ($data['userlevel'] as $lvl) : ?>
+					<option value="<?= (int)$lvl['id'] ?>" <?= ((int)($data['filter']['userlevel'] ?? 0) === (int)$lvl['id']) ? 'selected' : '' ?>><?= htmlspecialchars($lvl['levelname']) ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<div class="col-md-3 d-flex gap-1">
+			<button type="submit" class="btn btn-primary w-100">Найти</button>
+			<a href="/admin/user" class="btn btn-outline-secondary">Сброс</a>
+		</div>
+	</form>
 	<table class="table table-striped">
 		<thead>
 			<tr>

@@ -44,7 +44,7 @@ class CartController extends Controller
 		$itemdetail['amount'] = 1;
 		$itemdetail['datestart'] = date('Y-m-d');
 		$itemdetail['dateend'] = date('Y-m-d', strtotime("+1 day"));
-		$itemdetail['size'] = 1;
+		$itemdetail['size'] = isset($_GET['size']) ? (int)$_GET['size'] : 0;
 
 		array_push($array, $itemdetail);
 
