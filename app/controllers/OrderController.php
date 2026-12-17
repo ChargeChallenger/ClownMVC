@@ -42,7 +42,7 @@ class OrderController extends Controller
 		$timestamp1 = strtotime($_POST['dateStart']);
 		$timestamp2 = strtotime($_POST['dateEnd']);
 		$difference = abs($timestamp2 - $timestamp1);
-		$daysDifference = floor($difference / (60 * 60 * 24));
+		$daysDifference = max(1, (int)floor($difference / (60 * 60 * 24)));
 
 		$catalog = new CatalogModel;
 
@@ -130,10 +130,21 @@ class OrderController extends Controller
 
 	function admin_detail()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		if (isset($_GET['id'])) {
 			$order = new OrderModel;
 			$catalog = new CatalogModel;
 			$data['order'] = $order->getByID($_GET['id']);
+			if (is_null($data['order'])) {
+				Route::redirect('admin/order');
+			}
 			$dateTime = new DateTime($data['order']['date']);
 			$data['order']['date'] = $dateTime->format('d.m.Y');
 			$detail = $order->getDetailsByOrderID($_GET['id']);
@@ -144,7 +155,7 @@ class OrderController extends Controller
 				$dateTime = new DateTime($dateStartString);
 				$detailItem['datestart'] = $dateTime->format('d.m.Y');
 
-				$dateEndString = $$detailItem['dateend'];
+				$dateEndString = $detailItem['dateend'];
 				$dateTime = new DateTime($dateEndString);
 				$detailItem['dateend'] = $dateTime->format('d.m.Y');
 
@@ -161,6 +172,14 @@ class OrderController extends Controller
 
 	function admin_edit()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		if (isset($_POST['edit'])) {
 			$order = new OrderModel;
 			$order->updateStatus($_POST['id'], $_POST['status']);
@@ -176,6 +195,14 @@ class OrderController extends Controller
 
 	function admin_delete()
 	{
+		if (!Auth::check()) {
+			Route::redirect('user/login');
+		}
+
+		if (!Auth::checkLevel(2)) {
+			Route::redirect('user');
+		}
+
 		if (isset($_POST['delete'])) {
 			$order = new OrderModel;
 			$order->deleteByID($_POST['id']);

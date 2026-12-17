@@ -15,7 +15,7 @@ class CartController extends Controller
 		$result = [
 			'type' => 'failed',
 			'description' => 'none',
-			'goodid' => $_GET['id']
+			'goodid' => $_GET['id'] ?? null
 		];
 
 		header('Content-type: application/json');
@@ -26,23 +26,24 @@ class CartController extends Controller
 			die();
 		}
 
+		$id = (int)$_GET['id'];
 		$catalog = new CatalogModel;
-		if (!$catalog->isActive($_GET['id'])) {
+		if (!$catalog->isActive($id)) {
 			$result['description'] = "item is not active or even exist";
 			echo json_encode($result);
 			die();
 		}
 
-		if (isset($_SESSION['cart'])) {
+		if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
 			$array = $_SESSION['cart'];
 		} else {
 			$array = [];
 		}
 
-		$itemdetail['id'] = $_GET['id'];
+		$itemdetail['id'] = $id;
 		$itemdetail['amount'] = 1;
-		$itemdetail['datestart'] = date('Y-M-D');
-		$itemdetail['dateend'] = date('Y-M-D', strtotime("+1 day"));
+		$itemdetail['datestart'] = date('Y-m-d');
+		$itemdetail['dateend'] = date('Y-m-d', strtotime("+1 day"));
 		$itemdetail['size'] = 1;
 
 		array_push($array, $itemdetail);
@@ -50,7 +51,7 @@ class CartController extends Controller
 		$_SESSION['cart'] = $array;
 
 		$result['type'] = 'success';
-		$result['description'] = 'Good appended to cart succeessfully';
+		$result['description'] = 'Good appended to cart successfully';
 
 		echo json_encode($result);
 	}
@@ -65,7 +66,7 @@ class CartController extends Controller
 		if (isset($_SESSION['cart'])) {
 			unset($_SESSION['cart']);
 			$result['type'] = 'success';
-			$result['desciption'] = 'cart cleared';
+			$result['description'] = 'cart cleared';
 		}
 
 		echo json_encode($result);
@@ -75,8 +76,6 @@ class CartController extends Controller
 	{
 		if (isset($_SESSION['cart'])) {
 			unset($_SESSION['cart']);
-			$result['type'] = 'success';
-			$result['desciption'] = 'cart cleared';
 		}
 
 		Route::redirect('user');
@@ -87,14 +86,16 @@ class CartController extends Controller
 		$result = [
 			'type' => 'failed',
 			'description' => 'item not found in cart',
-			'goodid' => $_GET['id']
+			'goodid' => $_GET['id'] ?? null
 		];
 
-		foreach ($_SESSION['cart'] as $key => $cartitem) {
-			if ($cartitem['id'] == $_GET['id']) {
-				unset($_SESSION['cart'][$key]);
-				$result['type'] = 'success';
-				$result['desciption'] = 'item removed from cart';
+		if (!empty($_SESSION['cart']) && is_array($_SESSION['cart']) && isset($_GET['id'])) {
+			foreach ($_SESSION['cart'] as $key => $cartitem) {
+				if ($cartitem['id'] == $_GET['id']) {
+					unset($_SESSION['cart'][$key]);
+					$result['type'] = 'success';
+					$result['description'] = 'item removed from cart';
+				}
 			}
 		}
 
@@ -103,6 +104,9 @@ class CartController extends Controller
 
 	public function checkInCart($id)
 	{
+		if (empty($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
+			return false;
+		}
 		foreach ($_SESSION['cart'] as $cartitem) {
 			if ($cartitem['id'] == $id) {
 				return true;
