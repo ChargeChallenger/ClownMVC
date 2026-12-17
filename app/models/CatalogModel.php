@@ -29,21 +29,25 @@ class CatalogModel extends Model
 
 	public function getRecent($amount)
 	{
+		$amount = (int)$amount;
 		return $this->DB()->query("SELECT * FROM costumeitems ORDER BY id DESC LIMIT " . $amount)->fetch_all(MYSQLI_ASSOC);
 	}
 
 	public function getPopular($amount)
 	{
+		$amount = (int)$amount;
 		return $this->DB()->query("SELECT * FROM costumeitems ORDER BY views DESC LIMIT " . $amount)->fetch_all(MYSQLI_ASSOC);
 	}
 
 	public function getByID($id)
 	{
+		$id = (int)$id;
 		return $this->DB()->query("SELECT * FROM costumeitems WHERE id = " . $id)->fetch_assoc();
 	}
 
 	public function isActive($id)
 	{
+		$id = (int)$id;
 		$data = $this->DB()->query("SELECT status FROM costumeitems WHERE id = " . $id)->fetch_assoc();
 		if (!is_null($data) and $data['status'] == 1) {
 			return true;
@@ -53,35 +57,41 @@ class CatalogModel extends Model
 
 	public function checkByParentCategoryID($id)
 	{
-		$result = $this->DB()->query("SELECT exists(select * from costumeitems where categoryid =" . $id . ") as res")->fetch_assoc();
+		$id = (int)$id;
+		$result = $this->DB()->query("SELECT exists(select * from costumeitems where categoryid = " . $id . ") as res")->fetch_assoc();
 		return $result['res'];
 	}
 
 	public function checkByParentThemeID($id)
 	{
-		$result = $this->DB()->query("SELECT exists(select * from costumeitems where themeid =" . $id . ") as res")->fetch_assoc();
+		$id = (int)$id;
+		$result = $this->DB()->query("SELECT exists(select * from costumeitems where themeid = " . $id . ") as res")->fetch_assoc();
 		return $result['res'];
 	}
 
 	public function updateByID($id, $data)
 	{
+		$id = (int)$id;
 		$escapedData = [];
 		foreach ($data as $name => $val) {
-			$escapedData[$name] = $this->escape($val);
+			$escapedData[$name] = $this->escape((string)$val);
 		}
 		$data = $escapedData;
-		$query = "UPDATE costumeitems SET name = '" . $data['name'] . "', description = '" . $data['description'] . "', imgpath = '" . $data['imgpath'] . "', status = '" . $data['status'] . "', tariff = '" . $data['tariff'] . "', categoryid = '" . $data['categoryid'] . "', themeid = '" . $data['themeid'] . "' WHERE id = " . $id;
+		$desc = $data['description'] ?? $data['desc'] ?? '';
+		$query = "UPDATE costumeitems SET name = '" . $data['name'] . "', description = '" . $desc . "', imgpath = '" . $data['imgpath'] . "', status = '" . (int)$data['status'] . "', tariff = '" . (float)$data['tariff'] . "', categoryid = '" . (int)$data['categoryid'] . "', themeid = '" . (int)$data['themeid'] . "' WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
 
 	public function updateViewsByID($id)
 	{
+		$id = (int)$id;
 		$query = "UPDATE costumeitems SET views = views + 1 WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
 
 	public function deleteByID($id)
 	{
+		$id = (int)$id;
 		$query = "DELETE FROM costumeitems WHERE id = " . $id;
 		$this->DB()->query($query);
 	}
@@ -90,10 +100,11 @@ class CatalogModel extends Model
 	{
 		$escapedData = [];
 		foreach ($data as $name => $val) {
-			$escapedData[$name] = $this->escape($val);
+			$escapedData[$name] = $this->escape((string)$val);
 		}
 		$data = $escapedData;
-		$query = "INSERT INTO costumeitems (name, description, imgpath, status, tariff, categoryid, themeid) VALUES ('" . $data['name'] . "', '" . $data['desc'] . "', '" . $data['imgpath'] . "', '" . $data['status'] . "', '" . $data['tariff'] . "' ,'" . $data['categoryid'] . "', '" . $data['themeid'] . "')";
+		$desc = $data['description'] ?? $data['desc'] ?? '';
+		$query = "INSERT INTO costumeitems (name, description, imgpath, status, tariff, categoryid, themeid) VALUES ('" . $data['name'] . "', '" . $desc . "', '" . $data['imgpath'] . "', '" . (int)$data['status'] . "', '" . (float)$data['tariff'] . "' ,'" . (int)$data['categoryid'] . "', '" . (int)$data['themeid'] . "')";
 		$this->DB()->query($query);
 	}
 }
