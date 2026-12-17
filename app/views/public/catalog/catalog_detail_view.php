@@ -15,8 +15,35 @@
 					<h3>Тематика: <?= $data['theme']['name'] ?></h3>
 					<p><?= $data['catalog']['description'] ?></p>
 					<h4 class="mb-3">Стоимость: <?= $data['catalog']['tariff'] ?> руб\сут</h4>
+					<?php
+						$sizes = $data['sizes'] ?? [];
+						$hasAvailableSize = false;
+						foreach ($sizes as $s) {
+							if ((int)$s['quantity'] > 0) {
+								$hasAvailableSize = true;
+								break;
+							}
+						}
+					?>
+					<?php if (!empty($sizes)) : ?>
+						<div class="mb-3">
+							<label for="sizeid" class="form-label fw-semibold">Выберите размер:</label>
+							<select class="form-select" id="sizeid" name="sizeid">
+								<?php foreach ($sizes as $s) : ?>
+									<?php $avail = (int)$s['quantity'] > 0; ?>
+									<option value="<?= (int)$s['idsize'] ?>" <?= !$avail ? 'disabled' : '' ?>>
+										<?= htmlspecialchars($s['sizename']) ?> (<?= (int)$s['sizenumberlow'] ?>–<?= (int)$s['sizenumberhigh'] ?>) — <?= $avail ? ('в наличии: ' . (int)$s['quantity'] . ' шт.') : 'нет в наличии' ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+						</div>
+					<?php endif; ?>
 					<? if (!$data['isincart']) : ?>
-						<button class="btn btn-success" onclick="addToCart()">Добавить к аренде</button>
+						<?php if (!empty($sizes) && !$hasAvailableSize) : ?>
+							<button class="btn btn-secondary" disabled>Нет доступных размеров в наличии</button>
+						<?php else : ?>
+							<button class="btn btn-success" onclick="addToCart()">Добавить к аренде</button>
+						<?php endif; ?>
 					<? else : ?>
 						<a class="btn btn-primary" href="/cart">Уже в корзине. Перейти в корзину.</a>
 					<? endif; ?>

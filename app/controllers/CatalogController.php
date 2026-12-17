@@ -68,8 +68,10 @@ class CatalogController extends Controller
 				Route::ErrorPage404();
 			}
 			$catalog->updateViewsByID($id);
+			$sizeModel = new SizeModel;
 			$data['category'] = $category->getByID($data['catalog']['categoryid']);
 			$data['theme'] = $theme->getByID($data['catalog']['themeid']);
+			$data['sizes'] = $sizeModel->getByCostumeID($id);
 			$data['isincart'] = $cart->checkInCart($id);
 			$this->view->generate('public/catalog/catalog_detail_view.php', $data);
 		} else
@@ -89,6 +91,7 @@ class CatalogController extends Controller
 		$catalog = new CatalogModel;
 		$category = new CategoryModel;
 		$theme = new ThemeModel;
+		$sizeModel = new SizeModel;
 		$q = trim(strip_tags($_GET['q'] ?? ''));
 		$categoryid = (int)($_GET['categoryid'] ?? 0);
 		$themeid = (int)($_GET['themeid'] ?? 0);
@@ -96,6 +99,7 @@ class CatalogController extends Controller
 		$data['catalog'] = $catalog->searchAdmin($q, $categoryid, $themeid);
 		$data['category'] = $category->getAll();
 		$data['theme'] = $theme->getAll();
+		$data['costumeSizes'] = $sizeModel->getAllCostumeSizesMap();
 		$data['filter'] = ['q' => $q, 'categoryid' => $categoryid, 'themeid' => $themeid];
 
 		$this->view->generate('admin/catalog/admin_catalog_view.php', $data);
@@ -162,7 +166,18 @@ class CatalogController extends Controller
 			$data['themeid'] = $themeid;
 
 			$catalog = new CatalogModel;
-			$catalog->insertRecord($data);
+			$newCostumeId = $catalog->insertRecord($data);
+
+			$sizeModel = new SizeModel;
+			$sizeQuantities = [];
+			if (!empty($_POST['size_enabled']) && is_array($_POST['size_enabled'])) {
+				foreach ($_POST['size_enabled'] as $sId => $checked) {
+					$qty = isset($_POST['size_qty'][$sId]) ? (int)$_POST['size_qty'][$sId] : 1;
+					$sizeQuantities[(int)$sId] = max(0, $qty);
+				}
+			}
+			$sizeModel->syncCostumeSizes($newCostumeId, $sizeQuantities);
+
 			Route::redirect('admin/catalog');
 		} else {
 			$category = new CategoryModel;
@@ -212,14 +227,32 @@ class CatalogController extends Controller
 			$data['themeid'] = $_POST['themeid'];
 
 			$catalog->updateByID($_POST['id'], $data);
+
+			$sizeModel = new SizeModel;
+			$sizeQuantities = [];
+			if (!empty($_POST['size_enabled']) && is_array($_POST['size_enabled'])) {
+				foreach ($_POST['size_enabled'] as $sId => $checked) {
+					$qty = isset($_POST['size_qty'][$sId]) ? (int)$_POST['size_qty'][$sId] : 1;
+					$sizeQuantities[(int)$sId] = max(0, $qty);
+				}
+			}
+			$sizeModel->syncCostumeSizes($_POST['id'], $sizeQuantities);
+
 			Route::redirect('admin/catalog');
 		} else if (!empty($_GET['id'])) {
 
 			$category = new CategoryModel();
 			$theme = new ThemeModel();
+			$sizeModel = new SizeModel();
 			$data['catalog'] = $catalog->getByID($_GET['id']);
 			$data['category'] = $category->getAll();
 			$data['theme'] = $theme->getAll();
+			$data['size'] = $sizeModel->getAll();
+			$linkedSizes = $sizeModel->getByCostumeID($_GET['id']);
+			$data['linkedSizes'] = [];
+			foreach ($linkedSizes as $ls) {
+				$data['linkedSizes'][(int)$ls['idsize']] = (int)$ls['quantity'];
+			}
 			$this->view->generate('admin/catalog/admin_catalog_edit_view.php', $data);
 		} else {
 			Route::redirect('admin/catalog');

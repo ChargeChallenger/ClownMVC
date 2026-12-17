@@ -54,7 +54,8 @@ class OrderModel extends Model
 			$escapedData[$name] = $this->escape((string)$val);
 		}
 		$data = $escapedData;
-		$query = "INSERT INTO ordercostumes (idorder, idcostume, datestart, dateend, cost) VALUES ('" . (int)$data['id_order'] . "', '" . (int)$data['id_costume'] . "', '" . $data['datestart'] . "', '" . $data['dateend'] . "', '" . (float)$data['cost'] . "')";
+		$idSizeSql = !empty($data['id_size']) ? (int)$data['id_size'] : 'NULL';
+		$query = "INSERT INTO ordercostumes (idorder, idcostume, idsize, datestart, dateend, cost) VALUES ('" . (int)$data['id_order'] . "', '" . (int)$data['id_costume'] . "', {$idSizeSql}, '" . $data['datestart'] . "', '" . $data['dateend'] . "', '" . (float)$data['cost'] . "')";
 		$this->DB()->query($query);
 		return $this->DB()->insert_id;
 	}

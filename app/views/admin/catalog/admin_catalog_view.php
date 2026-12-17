@@ -38,6 +38,7 @@
 				<th scope="col">Категория</th>
 				<th scope="col">Тематика</th>
 				<th scope="col">Тариф</th>
+				<th scope="col">Размеры (наличие)</th>
 				<th scope="col">Статус</th>
 				<th scope="col">Действия</th>
 			</tr>
@@ -63,6 +64,18 @@
 					</td>
 					<td>
 						<?= $catitem['tariff'] ?>
+					</td>
+					<td>
+						<?php $cSizes = $data['costumeSizes'][(int)$catitem['id']] ?? []; ?>
+						<?php if (empty($cSizes)) : ?>
+							<span class="text-muted small">—</span>
+						<?php else : ?>
+							<?php foreach ($cSizes as $cs) : ?>
+								<span class="badge <?= (int)$cs['quantity'] > 0 ? 'text-bg-primary' : 'text-bg-secondary' ?> me-1">
+									<?= htmlspecialchars($cs['sizename']) ?>: <?= (int)$cs['quantity'] ?>
+								</span>
+							<?php endforeach; ?>
+						<?php endif; ?>
 					</td>
 					<td>
 						<? if ($catitem['status'] == 1) { ?>

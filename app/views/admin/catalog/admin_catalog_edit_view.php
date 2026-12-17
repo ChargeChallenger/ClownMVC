@@ -39,9 +39,42 @@
 						<label for="nameInput" class="form-label">Тематика</label>
 						<select class="form-select" aria-label="Default select example" name="themeid" form="catalog">
 							<? foreach ($data['theme'] as $theme) : ?>
-								<option <? if ($category['id'] == $data['catalog']['categoryid']) echo "selected" ?> value="<?= $theme['id'] ?>"><?= $theme['name'] ?></option>
+								<option <? if ($theme['id'] == $data['catalog']['themeid']) echo "selected" ?> value="<?= $theme['id'] ?>"><?= $theme['name'] ?></option>
 							<? endforeach; ?>
 						</select>
+					</div>
+					<div class="mb-3">
+						<label class="form-label fw-semibold">Размеры и наличие (шт.)</label>
+						<table class="table table-sm align-middle">
+							<thead>
+								<tr>
+									<th>Вкл.</th>
+									<th>Размер</th>
+									<th>Кол-во</th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ($data['size'] as $size) :
+									$sId = (int)$size['id'];
+									$isLinked = array_key_exists($sId, $data['linkedSizes'] ?? []);
+									$qtyVal = $isLinked ? (int)$data['linkedSizes'][$sId] : 1;
+								?>
+									<tr>
+										<td>
+											<input class="form-check-input" type="checkbox" name="size_enabled[<?= $sId ?>]" value="1" id="edit_size_<?= $sId ?>" <?= $isLinked ? 'checked' : '' ?>>
+										</td>
+										<td>
+											<label for="edit_size_<?= $sId ?>" class="form-check-label">
+												<strong><?= htmlspecialchars($size['sizename']) ?></strong> (<?= (int)$size['sizenumberlow'] ?>–<?= (int)$size['sizenumberhigh'] ?>)
+											</label>
+										</td>
+										<td style="width: 110px;">
+											<input type="number" class="form-control form-control-sm" name="size_qty[<?= $sId ?>]" min="0" max="999" value="<?= $qtyVal ?>">
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
 					</div>
 					<div class="mb-3 form-check">
 						<input type="checkbox" class="form-check-input" name="status" id="statusCheck" <? if ($data['catalog']['status'] == 1) echo "checked" ?>>

@@ -128,5 +128,6 @@ class CatalogModel extends Model
 		$desc = $data['description'] ?? $data['desc'] ?? '';
 		$query = "INSERT INTO costumeitems (name, description, imgpath, status, tariff, categoryid, themeid) VALUES ('" . $data['name'] . "', '" . $desc . "', '" . $data['imgpath'] . "', '" . (int)$data['status'] . "', '" . (float)$data['tariff'] . "' ,'" . (int)$data['categoryid'] . "', '" . (int)$data['themeid'] . "')";
 		$this->DB()->query($query);
+		return $this->DB()->insert_id;
 	}
 }

@@ -54,28 +54,40 @@
 					</div>
 				</div>
 			</div>
-			<!-- <div class="col-6 mt-3">
-				<h1 class="me-2">Добавление размеров</h1>
+			<div class="col-6 mt-3">
+				<h2 class="me-2">Размеры и наличие</h2>
 				<div class="card mt-3">
 					<div class="card-body">
-						<div class="mb-3">
-							<label for="nameInput" class="form-label">Доступные размеры</label>
-							<select class="form-select" aria-label="Default select example" id="sizeselection" form="catalog">
-								<option selected value="null">Не выбрано</option>
-								<? foreach ($data['size'] as $size) : ?>
-									<option value="<?= $size['id'] ?>"><?= $size['sizename'] ?> (<?= $size['sizenumberlow'] ?>-<?= $size['sizenumberhigh'] ?>)</option>
-								<? endforeach; ?>
-							</select>
-							<button class="btn btn-success mt-3" type="button" onclick="addSize()">Добавить</button>
-							<button class="btn btn-danger mt-3" type="button" onclick="deleteSize()">Удалить последний добавленный размер</button>
-						</div>
-						<h5>Список выбранных размеров костюма:</h5>
-						<div class="sizelist" id="sizelist">
-
-						</div>
+						<p class="text-muted small">Отметьте доступные размеры костюма и укажите количество штук в прокате (0 — временно нет в наличии).</p>
+						<table class="table table-sm align-middle">
+							<thead>
+								<tr>
+									<th>Вкл.</th>
+									<th>Размер</th>
+									<th>Кол-во (шт.)</th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ($data['size'] as $size) : ?>
+									<tr>
+										<td>
+											<input class="form-check-input" type="checkbox" name="size_enabled[<?= (int)$size['id'] ?>]" value="1" id="size_chk_<?= (int)$size['id'] ?>">
+										</td>
+										<td>
+											<label for="size_chk_<?= (int)$size['id'] ?>" class="form-check-label">
+												<strong><?= htmlspecialchars($size['sizename']) ?></strong> (<?= (int)$size['sizenumberlow'] ?>–<?= (int)$size['sizenumberhigh'] ?>)
+											</label>
+										</td>
+										<td style="width: 120px;">
+											<input type="number" class="form-control form-control-sm" name="size_qty[<?= (int)$size['id'] ?>]" min="0" max="999" value="1">
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
 					</div>
 				</div>
-			</div> -->
+			</div>
 		</div>
 
 	</form>

@@ -76,6 +76,7 @@ class OrderController extends Controller
 			$order->insertOrderDetail([
 				'id_order' => $orderId,
 				'id_costume' => $costumeItem['cartInfo']['id'],
+				'id_size' => !empty($costumeItem['cartInfo']['size']) ? (int)$costumeItem['cartInfo']['size'] : null,
 				'datestart' => $costumeItem['cartInfo']['datestart'],
 				'dateend' => $costumeItem['cartInfo']['dateend'],
 				'cost' => $costumeItem['costumeInfo']['tariff'] * $daysDifference
