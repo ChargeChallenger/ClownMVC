@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<title>Админ-панель</title>
-	<link rel="stylecheet" type="text/css" href="/css/adminmain.css">
+	<link rel="stylesheet" type="text/css" href="/css/adminmain.css">
 	<link rel="stylesheet" type="text/css" href="/css/bootstrap.css">
 	<style>
 		.badge-light-blue {
