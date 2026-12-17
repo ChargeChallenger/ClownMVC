@@ -17,7 +17,7 @@ class CatalogController extends Controller
 		$parameters = "";
 
 		if (!empty($_GET['category'])) {
-			$parameters .= "categoryid = " . strip_tags($_GET['category']);
+			$parameters .= "categoryid = " . (int)$_GET['category'];
 		}
 
 		if (!empty($_GET['theme'])) {
@@ -25,23 +25,23 @@ class CatalogController extends Controller
 				$parameters .= " AND ";
 			}
 
-			$parameters .= "themeid = " . strip_tags($_GET['theme']);
+			$parameters .= "themeid = " . (int)$_GET['theme'];
 		}
 
-		if (!empty($_GET['tariffmin'])) {
+		if (!empty($_GET['tariffmin']) && is_numeric($_GET['tariffmin'])) {
 			if (strlen($parameters) > 0) {
 				$parameters .= " AND ";
 			}
 
-			$parameters .= "tariff >= " . strip_tags($_GET['tariffmin']);
+			$parameters .= "tariff >= " . (float)$_GET['tariffmin'];
 		}
 
-		if (!empty($_GET['tariffmax'])) {
+		if (!empty($_GET['tariffmax']) && is_numeric($_GET['tariffmax'])) {
 			if (strlen($parameters) > 0) {
 				$parameters .= " AND ";
 			}
 
-			$parameters .= "tariff <= " . strip_tags($_GET['tariffmax']);
+			$parameters .= "tariff <= " . (float)$_GET['tariffmax'];
 		}
 
 		if (strlen($parameters) > 0) {
@@ -58,15 +58,19 @@ class CatalogController extends Controller
 	function detail()
 	{
 		if (!empty($_GET['id'])) {
+			$id = (int)$_GET['id'];
 			$catalog = new CatalogModel;
 			$category = new CategoryModel;
 			$theme = new ThemeModel;
 			$cart = new CartController;
-			$catalog->updateViewsByID($_GET['id']);
-			$data['catalog'] = $catalog->getByID($_GET['id']);
+			$data['catalog'] = $catalog->getByID($id);
+			if (is_null($data['catalog'])) {
+				Route::ErrorPage404();
+			}
+			$catalog->updateViewsByID($id);
 			$data['category'] = $category->getByID($data['catalog']['categoryid']);
 			$data['theme'] = $theme->getByID($data['catalog']['themeid']);
-			$data['isincart'] = $cart->checkInCart($_GET['id']);
+			$data['isincart'] = $cart->checkInCart($id);
 			$this->view->generate('public/catalog/catalog_detail_view.php', $data);
 		} else
 			Route::redirect('home');
@@ -105,7 +109,7 @@ class CatalogController extends Controller
 		if (!empty($_POST['name'])) {
 
 			$data['name'] = strip_tags($_POST['name']);
-			$data['desc'] = strip_tags($_POST['desc']);
+			$data['description'] = strip_tags($_POST['desc']);
 
 			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
@@ -156,7 +160,7 @@ class CatalogController extends Controller
 			$data = $catalog->getByID($_POST['id']);
 
 			$data['name'] = strip_tags($_POST['name']);
-			$data['desc'] = strip_tags($_POST['desc']);
+			$data['description'] = strip_tags($_POST['desc']);
 
 			if ($_FILES and $_FILES['image']['error'] == UPLOAD_ERR_OK) {
 				$temp = explode(".", $_FILES["image"]["name"]);
@@ -178,7 +182,7 @@ class CatalogController extends Controller
 
 			$catalog->updateByID($_POST['id'], $data);
 			Route::redirect('admin/catalog');
-		} else {
+		} else if (!empty($_GET['id'])) {
 
 			$category = new CategoryModel();
 			$theme = new ThemeModel();
@@ -186,6 +190,8 @@ class CatalogController extends Controller
 			$data['category'] = $category->getAll();
 			$data['theme'] = $theme->getAll();
 			$this->view->generate('admin/catalog/admin_catalog_edit_view.php', $data);
+		} else {
+			Route::redirect('admin/catalog');
 		}
 	}
 
@@ -204,9 +210,11 @@ class CatalogController extends Controller
 		if (!empty($_POST['delete'])) {
 			$catalog->deleteByID($_POST['id']);
 			Route::redirect('admin/catalog');
-		} else {
+		} else if (!empty($_GET['id'])) {
 			$data['catalog'] = $catalog->getByID($_GET['id']);
 			$this->view->generate('admin/catalog/admin_catalog_delete_view.php', $data);
+		} else {
+			Route::redirect('admin/catalog');
 		}
 	}
 }

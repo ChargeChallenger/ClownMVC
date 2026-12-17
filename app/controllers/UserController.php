@@ -22,7 +22,7 @@ class UserController extends Controller
 			$formatedOrderData = [];
 			foreach ($orderData as $orderItem) {
 				$dateTime = new DateTime($orderItem['date']);
-				$orderItem['date'] = $dateTime->format('h:m d.m.Y');
+				$orderItem['date'] = $dateTime->format('H:i d.m.Y');
 				$formatedOrderData[] = $orderItem;
 			}
 			$mergedOrderData = array();
@@ -114,7 +114,7 @@ class UserController extends Controller
 
 			if (strip_tags($_POST['password']) != strip_tags($_POST['passwordrepeat'])) {
 				$_SESSION['differentpasswords'] = true;
-				Route::redirect('user/regisration');
+				Route::redirect('user/registration');
 			}
 
 			$data['name'] = strip_tags($_POST['name']);
@@ -194,12 +194,12 @@ class UserController extends Controller
 
 			if (strip_tags($_POST['password']) != strip_tags($_POST['passwordrepeat'])) {
 				$_SESSION['differentpasswords'] = true;
-				Route::redirect('user/login');
+				Route::redirect('user');
 			}
 
 			$password = md5(strip_tags($_POST['password']));
 
-			$user->updatePasswordByID($_SESSION['user_id'], $password);
+			$user->updatePasswordByID($_SESSION['userid'], $password);
 
 			$_SESSION['newpassword'] = true;
 			Route::redirect('user');
@@ -289,11 +289,13 @@ class UserController extends Controller
 			}
 			$user->updateByID($_POST['id'], $data);
 			Route::redirect('admin/user');
-		} else {
-			$id = $_GET['id'];
+		} else if (!empty($_GET['id'])) {
+			$id = (int)$_GET['id'];
 			$data['userlevel'] = $userlevel->getAll();
 			$data['user'] = $user->getByID($id);
 			$this->view->generate("admin/user/admin_user_edit_view.php", $data);
+		} else {
+			Route::redirect('admin/user');
 		}
 	}
 
